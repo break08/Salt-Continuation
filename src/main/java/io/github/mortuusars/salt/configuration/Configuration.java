@@ -59,6 +59,10 @@ public class Configuration {
     public static final ForgeConfigSpec.BooleanValue JEI_SALT_EVAPORATION_ENABLED;
     public static final ForgeConfigSpec.BooleanValue JEI_SALT_CRYSTAL_GROWING_ENABLED;
 
+    // THIRST WAS TAKEN
+    public static final ForgeConfigSpec.BooleanValue DEHYDRATED_WHEN_EATING_SALTED_STUFF;
+    public static final ForgeConfigSpec.IntValue DEHYDRATION_AMOUNT_WHEN_EAT_SALTED_STUFF;
+
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
@@ -176,6 +180,18 @@ public class Configuration {
 
         builder.pop();
 
+        builder.push("Thirst was Taken Compat");
+
+        DEHYDRATED_WHEN_EATING_SALTED_STUFF = builder
+                .comment("Should player be dehydrated when eating salted food.")
+                .define("dehydratedWhenEatingSaltedStuff", true);
+
+        DEHYDRATION_AMOUNT_WHEN_EAT_SALTED_STUFF = builder
+                .comment("How much is player dehydrated when eating salted food.")
+                .defineInRange("dehydrationAmountWhenEatSaltedStuff", 4, 1, 4);
+
+        builder.pop();
+
 
 
 
@@ -215,6 +231,7 @@ public class Configuration {
                 .define("SaltingOverlayEnabled", true);
 
         builder.pop();
+
 
         CLIENT = builder.build();
     }

@@ -11,8 +11,10 @@
     "ItemModelMesherForgeMixin",
     "LayeredCauldronBlockMixin",
     "PointedDripstoneBlockMixin",
-    "WaterCauldronMixin"
+    "WaterCauldronMixin",
+    "thirst_was_taken.PlayerMixin"
   ],
+  "plugin": "io.github.mortuusars.salt.MixinPlugin",
   "injectors": {
     "defaultRequire": -1
   },
