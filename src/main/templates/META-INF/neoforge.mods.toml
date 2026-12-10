@@ -55,7 +55,7 @@ config="mixins.salt.json"
 file="META-INF/accesstransformer.cfg"
 
 # A dependency - use the . to indicate dependency for a specific modid.
-[[dependencies.${mod_id}]] #optional
+[[dependencies."${mod_id}"]] #optional
     # the modid of the dependency
     modId="neoforge" #mandatory
     # The type of the dependency. Can be one of "required", "optional", "incompatible" or "discouraged" (case insensitive).
@@ -67,7 +67,7 @@ file="META-INF/accesstransformer.cfg"
     # Side this dependency is applied on - BOTH, CLIENT, or SERVER
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies."${mod_id}"]]
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"
@@ -75,7 +75,7 @@ file="META-INF/accesstransformer.cfg"
     side="BOTH"
 
 # Optional integration with JEI (19.x is the 1.21.1 line)
-[[dependencies.${mod_id}]]
+[[dependencies."${mod_id}"]]
     modId="jei"
     type="optional"
     versionRange="[19,)"

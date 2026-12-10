@@ -7,7 +7,6 @@
   "mixins": [
     "BlockBehaviourMixin",
     "BlockMixin",
-    "FoodDataMixin",
     "ItemModelMesherForgeMixin",
     "LayeredCauldronBlockMixin",
     "PointedDripstoneBlockMixin",

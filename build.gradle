@@ -90,7 +90,7 @@ neoForge {
     }
 
     // This line is optional. Access Transformers are automatically detected
-    // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+    accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
 
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.
@@ -179,10 +179,7 @@ dependencies {
     compileOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}:api"
     localRuntime "squeek.appleskin:appleskin-neoforge:${appleskin_version}"
 
-    // TODO: the old line was `implementation fg.deobf("maven.modrinth:iUheEnjm:v0d2UK5F")`.
-    // That version id is a 1.20.1 Forge file and does not exist for 1.21.1 NeoForge.
-    // Find the matching 1.21.1 NeoForge version id on Modrinth (project iUheEnjm) and re-enable:
-    // localRuntime "maven.modrinth:iUheEnjm:<version-id>"
+    implementation "maven.modrinth:iUheEnjm:YqPoqXIx"
 
     // Locally sourced extra mods for runtime (i.e. testing) - thanks AE2 for this idea
     // Put jars into ./extra-mods-1.21.1/ named like  modname-version.jar

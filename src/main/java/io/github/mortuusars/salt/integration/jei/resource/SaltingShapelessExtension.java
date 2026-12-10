@@ -10,6 +10,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -17,9 +18,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public record SaltingShapelessExtension(SaltingRecipe saltingRecipe) implements ICraftingCategoryExtension {
+public class SaltingShapelessExtension implements ICraftingCategoryExtension<SaltingRecipe> {
+    private final SaltingRecipe saltingRecipe;
+
+    public SaltingShapelessExtension(SaltingRecipe saltingRecipe){
+        this.saltingRecipe = saltingRecipe;
+    }
+
     @Override
-    public void setRecipe(@NotNull IRecipeLayoutBuilder builder, @NotNull ICraftingGridHelper craftingGridHelper, @NotNull IFocusGroup focuses) {
+    public void setRecipe(@NotNull RecipeHolder<SaltingRecipe> recipeHolder, @NotNull IRecipeLayoutBuilder builder, @NotNull ICraftingGridHelper craftingGridHelper, @NotNull IFocusGroup focuses) {
         List<ItemStack> canBeSaltedItems = Arrays.stream(saltingRecipe.getFoodIngredient().getItems()).toList();
 
         if (canBeSaltedItems.size() == 1 && canBeSaltedItems.get(0).is(Items.BARRIER))

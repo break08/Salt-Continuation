@@ -1,21 +1,17 @@
 package io.github.mortuusars.salt.crafting.recipe;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.Salting;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CustomRecipe;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
@@ -23,24 +19,24 @@ public class SaltingRecipe extends CustomRecipe {
     private final String group;
     private final NonNullList<Ingredient> ingredients;
 
-    public SaltingRecipe(ResourceLocation id, String group, NonNullList<Ingredient> ingredients) {
-        super(id, CraftingBookCategory.MISC);
+    public SaltingRecipe(String group, NonNullList<Ingredient> ingredients) {
+        super(CraftingBookCategory.MISC);
         this.group = group;
         this.ingredients = ingredients;
     }
 
     @Override
-    public @NotNull NonNullList<ItemStack> getRemainingItems(CraftingContainer pContainer) {
-        return NonNullList.withSize(pContainer.getContainerSize(), ItemStack.EMPTY);
+    public @NotNull NonNullList<ItemStack> getRemainingItems(@NotNull CraftingInput input) {
+        return NonNullList.withSize(input.size(), ItemStack.EMPTY);
     }
 
     @Override
-    public boolean matches(CraftingContainer craftingContainer, @NotNull Level level) {
+    public boolean matches(CraftingInput craftingContainer, @NotNull Level level) {
         boolean hasFoodInput = false;
         NonNullList<Boolean> matches = NonNullList.withSize(this.ingredients.size(), false);
         int itemsCount = 0;
 
-        for (int slotIndex = 0; slotIndex < craftingContainer.getContainerSize(); slotIndex++) {
+        for (int slotIndex = 0; slotIndex < craftingContainer.size(); slotIndex++) {
             ItemStack stackInSlot = craftingContainer.getItem(slotIndex);
             if (stackInSlot.isEmpty())
                 continue;
@@ -60,8 +56,8 @@ public class SaltingRecipe extends CustomRecipe {
     }
 
     @Override
-    public @NotNull ItemStack assemble(CraftingContainer craftingContainer, @NotNull RegistryAccess registryAccess) {
-        for (int index = 0; index < craftingContainer.getContainerSize(); index++) {
+    public @NotNull ItemStack assemble(CraftingInput craftingContainer, @NotNull HolderLookup.Provider registryAccess) {
+        for (int index = 0; index < craftingContainer.size(); index++) {
             ItemStack itemStack = craftingContainer.getItem(index);
 
             if (itemStack.is(Salt.ItemTags.CAN_BE_SALTED)) {
@@ -95,48 +91,49 @@ public class SaltingRecipe extends CustomRecipe {
     }
 
     public static class Serializer implements RecipeSerializer<SaltingRecipe> {
-        public @NotNull SaltingRecipe fromJson(@NotNull ResourceLocation recipeId, @NotNull JsonObject json) {
-            String group = GsonHelper.getAsString(json, "group", "");
-            return new SaltingRecipe(recipeId, group, getIngredients(json));
+
+        public static final MapCodec<SaltingRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
+                Codec.STRING.optionalFieldOf("group", "").forGetter(r -> r.group),
+                Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").flatXmap(list -> {
+                    Ingredient[] arr = list.stream()
+                            .filter(i -> !i.isEmpty())
+                            .toArray(Ingredient[]::new);
+                    if (arr.length == 0) {
+                        return DataResult.error(() -> "No ingredients for salting recipe");
+                    } else if (arr.length > 3 * 3) {
+                        return DataResult.error(() -> "Too many ingredients for salting recipe. The maximum is 9");
+                    }
+                    return DataResult.success(NonNullList.of(Ingredient.EMPTY, arr));
+                }, DataResult::success).forGetter(r -> r.ingredients)
+        ).apply(inst, SaltingRecipe::new));
+
+        public static final StreamCodec<RegistryFriendlyByteBuf, SaltingRecipe> STREAM_CODEC =
+                StreamCodec.of(Serializer::toNetwork, Serializer::fromNetwork);
+
+        private static SaltingRecipe fromNetwork(RegistryFriendlyByteBuf buf) {
+            String group = buf.readUtf();
+            int count = buf.readVarInt();
+            NonNullList<Ingredient> ingredients = NonNullList.withSize(count, Ingredient.EMPTY);
+            ingredients.replaceAll(i -> Ingredient.CONTENTS_STREAM_CODEC.decode(buf));
+            return new SaltingRecipe(group, ingredients);
         }
 
-        private NonNullList<Ingredient> getIngredients(JsonObject json) {
-            JsonArray jsonArray = GsonHelper.getAsJsonArray(json, "ingredients");
-            NonNullList<Ingredient> ingredients = NonNullList.create();
-
-            for(int i = 0; i < jsonArray.size(); ++i) {
-                Ingredient ingredient = Ingredient.fromJson(jsonArray.get(i));
-                if (!ingredient.isEmpty())
-                    ingredients.add(ingredient);
+        private static void toNetwork(RegistryFriendlyByteBuf buf, SaltingRecipe recipe) {
+            buf.writeUtf(recipe.group);
+            buf.writeVarInt(recipe.ingredients.size());
+            for (Ingredient ingredient : recipe.ingredients) {
+                Ingredient.CONTENTS_STREAM_CODEC.encode(buf, ingredient);
             }
-
-            if (ingredients.isEmpty())
-                throw new JsonParseException("No ingredients for salting recipe");
-            else if (ingredients.size() > 3 * 3)
-                throw new JsonParseException("Too many ingredients for salting recipe. The maximum is 9");
-            return ingredients;
         }
 
-        public SaltingRecipe fromNetwork(@NotNull ResourceLocation recipeID, FriendlyByteBuf buffer) {
-            String group = buffer.readUtf();
-            int ingredientsCount = buffer.readVarInt();
-            NonNullList<Ingredient> ingredients = NonNullList.withSize(ingredientsCount, Ingredient.EMPTY);
-
-            //noinspection Java8ListReplaceAll
-            for(int i = 0; i < ingredients.size(); ++i) {
-                ingredients.set(i, Ingredient.fromNetwork(buffer));
-            }
-
-            return new SaltingRecipe(recipeID, group, ingredients);
+        @Override
+        public @NotNull MapCodec<SaltingRecipe> codec() {
+            return CODEC;
         }
 
-        public void toNetwork(FriendlyByteBuf buffer, SaltingRecipe recipe) {
-            buffer.writeUtf(recipe.group);
-            buffer.writeVarInt(recipe.ingredients.size());
-
-            for(Ingredient ingredient : recipe.ingredients) {
-                ingredient.toNetwork(buffer);
-            }
+        @Override
+        public @NotNull StreamCodec<RegistryFriendlyByteBuf, SaltingRecipe> streamCodec() {
+            return STREAM_CODEC;
         }
     }
 }

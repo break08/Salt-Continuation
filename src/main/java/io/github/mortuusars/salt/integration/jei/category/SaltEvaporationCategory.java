@@ -14,16 +14,16 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 
 public class SaltEvaporationCategory implements IRecipeCategory<SaltEvaporationDummy> {
     public static final ResourceLocation UID = Salt.resource("salt_evaporation");
@@ -59,7 +59,9 @@ public class SaltEvaporationCategory implements IRecipeCategory<SaltEvaporationD
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, @NotNull SaltEvaporationDummy recipe, @NotNull IFocusGroup focuses) {
-        Item salt = Objects.requireNonNull(ForgeRegistries.ITEMS.tags()).getTag(Salt.ItemTags.FORGE_SALTS).stream().findFirst()
+        Item salt = BuiltInRegistries.ITEM.getTag(Salt.ItemTags.FORGE_SALTS)
+                .flatMap(set -> set.stream().findFirst())
+                .map(Holder::value)
                 .orElse(Salt.Items.SALT.get());
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 122, 14)

@@ -1,10 +1,14 @@
 package io.github.mortuusars.salt.data.provider;
 
 import io.github.mortuusars.salt.Salt;
+import io.github.mortuusars.salt.removed.LolEnchantmentHelper;
 import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.data.loot.packs.VanillaBlockLoot;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -17,7 +21,6 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
@@ -25,7 +28,15 @@ import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
 public class LootTables extends VanillaBlockLoot {
+    public LootTables(HolderLookup.Provider registries) {
+        super(registries);
+    }
+
     public static class BlockLoot extends VanillaBlockLoot {
+        public BlockLoot(HolderLookup.Provider registries) {
+            super(registries);
+        }
+
         @Override
         protected void generate() {
             dropSelf(Salt.Blocks.SALT_BLOCK.get());
@@ -43,7 +54,7 @@ public class LootTables extends VanillaBlockLoot {
             add(Salt.Blocks.SALT_CLUSTER.get(), (block) ->
                     createSilkTouchDispatchTable(block, LootItem.lootTableItem(Salt.Items.RAW_ROCK_SALT.get())
                             .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))
-                            .apply(ApplyBonusCount.addOreBonusCount(Enchantments.BLOCK_FORTUNE))
+                            .apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)))
                             .when(MatchTool.toolMatches(ItemPredicate.Builder.item()
                                     .of(ItemTags.CLUSTER_MAX_HARVESTABLES)))
                             .otherwise(this.applyExplosionDecay(block, LootItem.lootTableItem(Salt.Items.RAW_ROCK_SALT.get())
@@ -52,7 +63,7 @@ public class LootTables extends VanillaBlockLoot {
 
         @Override
         protected @NotNull Iterable<Block> getKnownBlocks() {
-            return ForgeRegistries.BLOCKS.getEntries().stream()
+            return BuiltInRegistries.BLOCK.entrySet().stream()
                     .filter(e -> e.getKey().location().getNamespace().equals(Salt.ID))
                     .map(Map.Entry::getValue)
                     .collect(Collectors.toList());
@@ -60,23 +71,27 @@ public class LootTables extends VanillaBlockLoot {
     }
 
     public static class GameplayLoot implements LootTableSubProvider {
+        public GameplayLoot(HolderLookup.Provider provider) {
+        }
+
         @Override
-        public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer) {
-            consumer.accept(Salt.resource("cauldron_evaporation/salt_level_1"),
+        public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer) {
+            consumer.accept(ResourceKey.create(Registries.LOOT_TABLE,
+                            Salt.resource("cauldron_evaporation/salt_level_1")),
                     LootTable.lootTable().withPool(
                             LootPool.lootPool()
                                     .setRolls(ConstantValue.exactly(1))
                                     .add(LootItem.lootTableItem(Salt.Items.SALT.get())
                                             .when(LootItemRandomChanceCondition.randomChance(0.75f)))));
 
-            consumer.accept(Salt.resource("cauldron_evaporation/salt_level_2"),
+            consumer.accept(ResourceKey.create(Registries.LOOT_TABLE,Salt.resource("cauldron_evaporation/salt_level_2")),
                     LootTable.lootTable().withPool(
                             LootPool.lootPool()
                                     .setRolls(ConstantValue.exactly(1))
                                     .add(LootItem.lootTableItem(Salt.Items.SALT.get())
                                             .when(LootItemRandomChanceCondition.randomChance(0.9f)))));
 
-            consumer.accept(Salt.resource("cauldron_evaporation/salt_full"),
+            consumer.accept(ResourceKey.create(Registries.LOOT_TABLE,Salt.resource("cauldron_evaporation/salt_full")),
                     LootTable.lootTable().withPool(
                                     LootPool.lootPool()
                                             .setRolls(ConstantValue.exactly(1))

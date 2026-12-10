@@ -10,18 +10,18 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.event.ModelEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.List;
 
-@Mod.EventBusSubscriber(modid = Salt.ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = Salt.ID, bus = EventBusSubscriber.Bus.MOD)
 public class ClientEvents {
 
     public static void creativeTabEvent(BuildCreativeModeTabContentsEvent event) {
@@ -49,13 +49,13 @@ public class ClientEvents {
 
     public static void onClientSetup(FMLClientSetupEvent ignoredEvent) {
         if (ModList.get().isLoaded("appleskin")) {
-            MinecraftForge.EVENT_BUS.register(new AppleSkinHandler());
+            NeoForge.EVENT_BUS.register(new AppleSkinHandler());
         }
     }
 
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
-        event.register(Salt.resource("item/salted_overlay"));
+        event.register(Salt.resourceModel("item/salted_overlay"));
     }
 
     public static void onItemTooltipEvent(ItemTooltipEvent event) {

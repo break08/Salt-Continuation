@@ -1,32 +1,27 @@
 package io.github.mortuusars.salt.advancement;
 
-import com.google.gson.JsonObject;
-import io.github.mortuusars.salt.Salt;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.critereon.*;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Optional;
+
 public class HarvestSaltCrystalTrigger extends SimpleCriterionTrigger<HarvestSaltCrystalTrigger.TriggerInstance> {
-    private static final ResourceLocation ID = Salt.resource("harvest_salt_crystal");
-
     @Override
-    public @NotNull ResourceLocation getId() {
-        return ID;
-    }
-
-    @Override
-    protected HarvestSaltCrystalTrigger.@NotNull TriggerInstance createInstance(@NotNull JsonObject json, ContextAwarePredicate predicate, @NotNull DeserializationContext conditionsParser) {
-        return new HarvestSaltCrystalTrigger.TriggerInstance(predicate);
+    public @NotNull Codec<TriggerInstance> codec() {
+        return TriggerInstance.CODEC;
     }
 
     public void trigger(ServerPlayer player) {
-        this.trigger(player, triggerInstance -> true);
+        this.trigger(player, instance -> true);
     }
 
-    public static class TriggerInstance extends AbstractCriterionTriggerInstance {
-        public TriggerInstance(ContextAwarePredicate predicate) {
-            super(HarvestSaltCrystalTrigger.ID, predicate);
-        }
+    public record TriggerInstance(Optional<ContextAwarePredicate> player)
+            implements SimpleCriterionTrigger.SimpleInstance {
+        public static final Codec<HarvestSaltCrystalTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(HarvestSaltCrystalTrigger.TriggerInstance::player)
+        ).apply(instance, HarvestSaltCrystalTrigger.TriggerInstance::new));
     }
 }

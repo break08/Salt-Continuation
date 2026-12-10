@@ -1,10 +1,10 @@
 package io.github.mortuusars.salt.integration;
 
 import io.github.mortuusars.salt.Salting;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 import squeek.appleskin.api.event.FoodValuesEvent;
-import squeek.appleskin.api.food.FoodValues;
 
 public class AppleSkinHandler {
     @SubscribeEvent
@@ -15,7 +15,12 @@ public class AppleSkinHandler {
 
         Salting.FoodValue additionalFoodValue = Salting.getAdditionalFoodValue(foodStack);
 
-        event.modifiedFoodValues = new FoodValues(event.modifiedFoodValues.hunger + additionalFoodValue.nutrition(),
-                event.modifiedFoodValues.saturationModifier + additionalFoodValue.saturationModifier());
+        event.modifiedFoodProperties = new FoodProperties(event.modifiedFoodProperties.nutrition() + additionalFoodValue.nutrition(),
+                event.modifiedFoodProperties.saturation() + additionalFoodValue.saturationModifier(),
+                true,
+                event.modifiedFoodProperties.eatSeconds(),
+                event.modifiedFoodProperties.usingConvertsTo(),
+                event.modifiedFoodProperties.effects()
+        );
     }
 }

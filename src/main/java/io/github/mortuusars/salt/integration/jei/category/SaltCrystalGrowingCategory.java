@@ -12,13 +12,13 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -56,7 +56,7 @@ public class SaltCrystalGrowingCategory implements IRecipeCategory<SaltCrystalGr
                         new ItemStack(Salt.Items.SALT_CLUSTER.get())));
 
         //noinspection DataFlowIssue
-        List<ItemStack> growables = ForgeRegistries.BLOCKS.tags().getTag(Salt.BlockTags.SALT_CLUSTER_GROWABLES).stream().map(ItemStack::new).toList();
+        List<ItemStack> growables = BuiltInRegistries.BLOCK.getTag(Salt.BlockTags.SALT_CLUSTER_GROWABLES).stream().flatMap(HolderSet::stream).map(Holder::value).map(ItemStack::new).toList();
         builder.addSlot(RecipeIngredientRole.INPUT, 104, 127)
                 .addItemStacks(growables);
     }

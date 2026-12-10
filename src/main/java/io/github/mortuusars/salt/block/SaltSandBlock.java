@@ -2,25 +2,26 @@ package io.github.mortuusars.salt.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SandBlock;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 
 @SuppressWarnings({"deprecation", "unused"})
-public class SaltSandBlock extends SandBlock implements ISaltBlock {
+public class SaltSandBlock extends ColoredFallingBlock implements ISaltBlock {
     private final BlockState dissolvedState;
 
-    public SaltSandBlock(BlockState dissolvedState, int dustColor, Properties properties) {
+    public SaltSandBlock(BlockState dissolvedState, ColorRGBA dustColor, Properties properties) {
         super(dustColor, properties);
         this.dissolvedState = dissolvedState;
     }
 
-    public SaltSandBlock(int dustColor, Properties properties) {
+    public SaltSandBlock(ColorRGBA dustColor, Properties properties) {
         super(dustColor, properties);
         this.dissolvedState = Blocks.AIR.defaultBlockState();
     }

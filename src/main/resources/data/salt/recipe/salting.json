@@ -2,7 +2,7 @@
   "type": "salt:salting",
   "ingredients": [
     {
-      "tag": "forge:salts"
+      "tag": "c:salts"
     }
   ]
 }
