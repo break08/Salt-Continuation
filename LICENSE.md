@@ -1,5 +1,10 @@
 Copyright (c) 2011-2017 GitHub Inc.
 
+Salt Continuation is derivative content from The Salt project by 
+mortuusars : https://www.curseforge.com/minecraft/mc-mods/salt
+
+Original Project under MIT License: https://github.com/mortuusars/Salt/blob/1.20.1/LICENSE.md
+
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
 "Software"), to deal in the Software without restriction, including
