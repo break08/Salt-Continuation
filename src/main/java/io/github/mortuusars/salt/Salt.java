@@ -123,8 +123,8 @@ public class Salt
     public static ResourceLocation resource(String path) {
         return ResourceLocation.fromNamespaceAndPath(ID, path);
     }
-    public static ModelResourceLocation resourceModel(String path) {
-        return new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(ID, path), "");
+    public static ModelResourceLocation resourceModelStandalone(String path) {
+        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(ID, path));
     }
 
     public static void registerDispenserBehaviors() {
@@ -318,9 +318,9 @@ public class Salt
                 Salt.resource("can_be_salted"));
 
         public static final TagKey<Item> FORGE_SALTS = net.minecraft.tags.ItemTags.create(
-                ResourceLocation.fromNamespaceAndPath("forge", "salts"));
+                ResourceLocation.fromNamespaceAndPath("c", "salts"));
         public static final TagKey<Item> FORGE_TORCHES = net.minecraft.tags.ItemTags.create(
-                ResourceLocation.parse("forge:torches"));
+                ResourceLocation.parse("c:torches"));
     }
 
     public static class BlockTags {

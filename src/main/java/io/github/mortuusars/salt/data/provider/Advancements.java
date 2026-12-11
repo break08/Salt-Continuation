@@ -59,7 +59,7 @@ public class Advancements extends AdvancementProvider
                     .save(var2, Salt.resource("adventure/taste_explosion"), existingFileHelper).value();
 
             Advancement boil_off = Advancement.Builder.advancement()
-                    .parent(ResourceLocation.parse("adventure/taste_explosion"))
+                    .parent(Salt.resource("adventure/taste_explosion"))
                     .display(new ItemStack(Items.CAULDRON),
                             Salt.translate(LangKeys.ADVANCEMENT_BOIL_OFF_TITLE),
                             Salt.translate(LangKeys.ADVANCEMENT_BOIL_OFF_DESCRIPTION),
@@ -69,7 +69,7 @@ public class Advancements extends AdvancementProvider
                     .save(var2, Salt.resource("adventure/boil_off"), existingFileHelper).value();
 
             Advancement crystal_garden = Advancement.Builder.advancement()
-                    .parent(ResourceLocation.parse("adventure/taste_explosion"))
+                    .parent(Salt.resource("adventure/taste_explosion"))
                     .display(new ItemStack(Salt.Items.SALT_CLUSTER.get()),
                             Salt.translate(LangKeys.ADVANCEMENT_CRYSTAL_GARDEN_TITLE),
                             Salt.translate(LangKeys.ADVANCEMENT_CRYSTAL_GARDEN_DESCRIPTION),

@@ -35,7 +35,6 @@ public class ClientEvents {
             event.accept(Salt.Items.ROCK_SALT_ORE);
             event.accept(Salt.Items.DEEPSLATE_ROCK_SALT_ORE);
             event.accept(Salt.Items.RAW_ROCK_SALT_BLOCK);
-            event.accept(Salt.Items.DEEPSLATE_ROCK_SALT_ORE);
         }
 
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
@@ -55,7 +54,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
-        event.register(Salt.resourceModel("item/salted_overlay"));
+        event.register(Salt.resourceModelStandalone("item/salted_overlay"));
     }
 
     public static void onItemTooltipEvent(ItemTooltipEvent event) {
@@ -63,7 +62,7 @@ public class ClientEvents {
         if (Salting.isSalted(itemStack)) {
             List<Component> toolTip = event.getToolTip();
             Salting.FoodValue additionalFoodValue = Salting.getAdditionalFoodValue(itemStack);
-            toolTip.add(toolTip.size() >= 1 ? 1 : 0, SaltedTooltip.get(additionalFoodValue.nutrition(),
+            toolTip.add(!toolTip.isEmpty() ? 1 : 0, SaltedTooltip.get(additionalFoodValue.nutrition(),
                     additionalFoodValue.saturationModifier(), Screen.hasShiftDown() && !ModList.get().isLoaded("appleskin")));
         }
     }

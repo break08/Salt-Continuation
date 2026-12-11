@@ -24,7 +24,7 @@ import java.util.List;
 @Mixin(ItemRenderer.class)
 public class ItemRendererMixin {
     @Unique
-    private static final ModelResourceLocation SALT_OVERLAY = Salt.resourceModel("item/salted_overlay");
+    private static final ModelResourceLocation SALT_OVERLAY = Salt.resourceModelStandalone("item/salted_overlay");
 
     /**
      * Combines item model with salted overlay model.
