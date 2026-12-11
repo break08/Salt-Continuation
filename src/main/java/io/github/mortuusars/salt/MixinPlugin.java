@@ -34,9 +34,6 @@ public class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.contains(".thirst_was_taken.")) {
-            return LoadingModList.get().getModFileById("thirst") != null;
-        }
         return true;
     }
 

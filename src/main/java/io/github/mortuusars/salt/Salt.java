@@ -7,6 +7,7 @@ import io.github.mortuusars.salt.block.SaltBlock;
 import io.github.mortuusars.salt.block.SaltCauldronBlock;
 import io.github.mortuusars.salt.block.SaltClusterBlock;
 import io.github.mortuusars.salt.block.SaltSandBlock;
+import io.github.mortuusars.salt.compat.thirstwastaken.ThirstWasTakenCompat;
 import io.github.mortuusars.salt.configuration.Configuration;
 import io.github.mortuusars.salt.crafting.recipe.SaltingRecipe;
 import io.github.mortuusars.salt.event.ClientEvents;
@@ -55,6 +56,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
@@ -108,6 +110,9 @@ public class Salt
         if (event.getEntity() instanceof Player player) {
             player.getFoodData().eat(additionalFoodValues.nutrition(),
                     additionalFoodValues.saturationModifier());
+            if (ModList.get().isLoaded("thirst") && Configuration.DEHYDRATED_WHEN_EATING_SALTED_STUFF.get()){
+                ThirstWasTakenCompat.dehydratedBySalt(pStack, player);
+            }
         } else {
             return;
         }
