@@ -63,10 +63,10 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
         if (player instanceof ServerPlayer serverPlayer && level instanceof ServerLevel serverLevel
                 && !player.isCreative()
                 && Configuration.SALT_CLUSTER_GROWING_ENABLED.get()
-                && state.is(Salt.Blocks.SALT_CLUSTER.get())
+                && state.is(Salt.Blocks.SALT_CLUSTER)
                 && level.getBlockState(pos.below()).is(Salt.BlockTags.SALT_CLUSTER_GROWABLES)
                 && ISaltBlock.getFluidDrippingOn(serverLevel, pos) == Fluids.WATER) {
-            Salt.Advancements.HARVEST_SALT_CRYSTAL.get().trigger(serverPlayer);
+            Salt.Advancements.HARVEST_SALT_CRYSTAL.trigger(serverPlayer);
         }
 
         return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
@@ -84,7 +84,7 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     @Override
     public void onRemove(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull BlockState newState, boolean isMoving) {
         if (!level.isClientSide && !newState.getFluidState().is(Fluids.EMPTY)) {
-            level.playSound(null, pos, Salt.Sounds.SALT_DISSOLVE.get(), SoundSource.BLOCKS, 0.8f,
+            level.playSound(null, pos, Salt.Sounds.SALT_DISSOLVE, SoundSource.BLOCKS, 0.8f,
                     level.getRandom().nextFloat() * 0.2f + 0.9f);
         }
 

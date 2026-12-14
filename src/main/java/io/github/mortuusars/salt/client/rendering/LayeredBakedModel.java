@@ -2,45 +2,73 @@ package io.github.mortuusars.salt.client.rendering;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
-@SuppressWarnings("deprecation")
+@Environment(EnvType.CLIENT)
 public class LayeredBakedModel implements BakedModel {
     private final List<BakedModel> layers;
+    private final BakedModel base;
 
     public LayeredBakedModel(List<BakedModel> layers) {
-        this.layers = layers;
+        if (layers.isEmpty()) {
+            throw new IllegalArgumentException("LayeredBakedModel needs at least one layer");
+        }
+        this.layers = List.copyOf(layers);
+        this.base = this.layers.get(0);
     }
 
     @Override
-    public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource rand, @NotNull ModelData data, @Nullable RenderType renderType) {
+    public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction direction, @NotNull RandomSource random) {
         List<BakedQuad> quads = new ArrayList<>();
-
         for (BakedModel layer : layers) {
-            List<BakedQuad> layerQuads = layer.getQuads(state, side, rand, data, renderType);
-            quads.addAll(layerQuads);
+            quads.addAll(layer.getQuads(state, direction, random));
         }
-
         return quads;
     }
 
     @Override
-    public @NotNull List<BakedQuad> getQuads(@Nullable BlockState pState, @Nullable Direction pDirection, @NotNull RandomSource pRandom) {
-        return getQuads(pState, pDirection, pRandom, ModelData.EMPTY, null);
+    public boolean isVanillaAdapter() {
+        for (BakedModel layer : layers) {
+            if (!layer.isVanillaAdapter()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public void emitBlockQuads(BlockAndTintGetter blockView, BlockState state, BlockPos pos,
+                               Supplier<RandomSource> randomSupplier, RenderContext context) {
+        for (BakedModel layer : layers) {
+            layer.emitBlockQuads(blockView, state, pos, randomSupplier, context);
+        }
+    }
+
+    @Override
+    public void emitItemQuads(ItemStack stack, Supplier<RandomSource> randomSupplier, RenderContext context) {
+        for (BakedModel layer : layers) {
+            layer.emitItemQuads(stack, randomSupplier, context);
+        }
     }
 
     @Override

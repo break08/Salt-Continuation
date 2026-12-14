@@ -43,7 +43,7 @@ public abstract class WaterCauldronMixin extends Block {
             if (fluid != Fluids.LAVA) {
                 // Fluid drop evaporates
                 Vec3 center = Vec3.atCenterOf(pos);
-                level.playSound(null, center.x, center.y, center.z, Salt.Sounds.CAULDRON_EVAPORATE.get(),
+                level.playSound(null, center.x, center.y, center.z, Salt.Sounds.CAULDRON_EVAPORATE,
                         SoundSource.BLOCKS, 0.6f, level.getRandom().nextFloat() * 0.2f + 1f);
                 level.addParticle(ParticleTypes.CLOUD, center.x, center.y + 0.2f, center.z, 0f, 0.02f, 0f);
                 ci.cancel();

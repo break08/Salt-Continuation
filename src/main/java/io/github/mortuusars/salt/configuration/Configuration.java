@@ -3,6 +3,7 @@ package io.github.mortuusars.salt.configuration;
 import com.mojang.logging.LogUtils;
 import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
 import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeModConfigEvents;
+import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.Salting;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -241,12 +242,16 @@ public class Configuration {
         NeoForgeConfigRegistry.INSTANCE.register("salt", ModConfig.Type.CLIENT, CLIENT);
     }
 
-    public static void onConfigReload(final NeoForgeModConfigEvents.Reloading ignoredEvent) {
-        updateIndividualFoodValues();
+    public static void onConfigReload() {
+        NeoForgeModConfigEvents.reloading(Salt.ID).register(config -> {
+            updateIndividualFoodValues();
+        });
     }
 
-    public static void onConfigLoad(final NeoForgeModConfigEvents.Loading ignoredEvent) {
-        updateIndividualFoodValues();
+    public static void onConfigLoad() {
+        NeoForgeModConfigEvents.loading(Salt.ID).register(config -> {
+            updateIndividualFoodValues();
+        });
     }
 
     private static void updateIndividualFoodValues() {

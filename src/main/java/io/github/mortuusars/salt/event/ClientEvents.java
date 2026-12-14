@@ -8,43 +8,11 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.List;
 
-@EventBusSubscriber(modid = Salt.ID, bus = EventBusSubscriber.Bus.MOD)
 public class ClientEvents {
-
-    public static void creativeTabEvent(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(Salt.Items.SALT);
-            event.accept(Salt.Items.RAW_ROCK_SALT);
-        }
-
-        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
-            event.accept(Salt.Items.SALT_BLOCK);
-            event.accept(Salt.Items.ROCK_SALT_ORE);
-            event.accept(Salt.Items.DEEPSLATE_ROCK_SALT_ORE);
-            event.accept(Salt.Items.RAW_ROCK_SALT_BLOCK);
-        }
-
-        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(Salt.Items.SMALL_SALT_BUD);
-            event.accept(Salt.Items.MEDIUM_SALT_BUD);
-            event.accept(Salt.Items.LARGE_SALT_BUD);
-            event.accept(Salt.Items.SALT_CLUSTER);
-            event.accept(Salt.Items.SALT_LAMP);
-        }
-    }
 
     public static void onClientSetup(FMLClientSetupEvent ignoredEvent) {
         if (ModList.get().isLoaded("appleskin")) {

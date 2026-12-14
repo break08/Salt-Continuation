@@ -34,7 +34,7 @@ public class SaltCrystalGrowingCategory implements IRecipeCategory<SaltCrystalGr
     public SaltCrystalGrowingCategory(IGuiHelper guiHelper) {
         title = Salt.translate(LangKeys.JEI_CATEGORY_SALT_CRYSTAL_GROWING);
         background = guiHelper.createDrawable(TEXTURE, 0, 0, 168, 152);
-        icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(Salt.Items.SALT_CLUSTER.get()));
+        icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(Salt.Blocks.SALT_CLUSTER.asItem()));
     }
 
     @Override
@@ -50,10 +50,10 @@ public class SaltCrystalGrowingCategory implements IRecipeCategory<SaltCrystalGr
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 104, 98)
                 .addItemStacks(List.of(
-                        new ItemStack(Salt.Items.SMALL_SALT_BUD.get()),
-                        new ItemStack(Salt.Items.MEDIUM_SALT_BUD.get()),
-                        new ItemStack(Salt.Items.LARGE_SALT_BUD.get()),
-                        new ItemStack(Salt.Items.SALT_CLUSTER.get())));
+                        new ItemStack(Salt.Blocks.SMALL_SALT_BUD.asItem()),
+                        new ItemStack(Salt.Blocks.MEDIUM_SALT_BUD.asItem()),
+                        new ItemStack(Salt.Blocks.LARGE_SALT_BUD.asItem()),
+                        new ItemStack(Salt.Blocks.SALT_CLUSTER.asItem())));
 
         //noinspection DataFlowIssue
         List<ItemStack> growables = BuiltInRegistries.BLOCK.getTag(Salt.BlockTags.SALT_CLUSTER_GROWABLES).stream().flatMap(HolderSet::stream).map(Holder::value).map(ItemStack::new).toList();

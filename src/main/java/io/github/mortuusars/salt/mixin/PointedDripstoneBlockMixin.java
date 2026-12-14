@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidType;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,7 +22,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
@@ -35,7 +34,7 @@ public abstract class PointedDripstoneBlockMixin {
                     target = "Lnet/minecraft/world/level/block/PointedDripstoneBlock;findFillableCauldronBelowStalactiteTip(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/Fluid;)Lnet/minecraft/core/BlockPos;",
                     shift = At.Shift.AFTER),
             locals = LocalCapture.CAPTURE_FAILHARD)
-    private static void onMaybeTransferFluid(BlockState state, ServerLevel level, BlockPos pos, float randChance, CallbackInfo ci, Optional optional, Fluid fluid, float f, FluidType.DripstoneDripInfo dripInfo, BlockPos tipPos, BlockPos cauldronPos) {
+    private static void onMaybeTransferFluid(BlockState blockState, ServerLevel level, BlockPos blockPos, float f, CallbackInfo ci, Optional optional, Fluid fluid, float g, BlockPos tipPos, BlockPos cauldronPos) {
         if (!Configuration.SALT_CLUSTER_GROWING_ENABLED.get() || cauldronPos != null) {
             return;
         }

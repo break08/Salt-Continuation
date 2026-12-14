@@ -7,7 +7,6 @@ import io.github.mortuusars.salt.block.SaltBlock;
 import io.github.mortuusars.salt.block.SaltCauldronBlock;
 import io.github.mortuusars.salt.block.SaltClusterBlock;
 import io.github.mortuusars.salt.block.SaltSandBlock;
-import io.github.mortuusars.salt.compat.thirstwastaken.ThirstWasTakenCompat;
 import io.github.mortuusars.salt.configuration.Configuration;
 import io.github.mortuusars.salt.crafting.recipe.SaltingRecipe;
 import io.github.mortuusars.salt.event.ClientEvents;
@@ -17,8 +16,7 @@ import io.github.mortuusars.salt.world.feature.MineralDepositFeature;
 import io.github.mortuusars.salt.world.feature.configurations.MineralDepositConfiguration;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.advancements.CriterionTrigger;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
@@ -35,8 +33,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.random.SimpleWeightedRandomList;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
@@ -44,7 +40,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -70,19 +65,18 @@ public class Salt implements ModInitializer
     public void onInitialize() {
         Configuration.init();
         Configuration.onConfigLoad();
-        modEventBus.addListener(Configuration::onConfigReload);
+        Configuration.onConfigReload();
 
         Blocks.init();
         Items.init();
-        Sounds.SOUNDS.register(modEventBus);
-        RecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
-        WorldGenFeatures.FEATURES.register(modEventBus);
+        Sounds.init();
+        RecipeSerializers.init();
+        WorldGenFeatures.init();
 
-        Advancements.TRIGGERS.register(modEventBus);
-        modEventBus.addListener(CommonEvents::onCommonSetup);
+        Advancements.init();
+        CommonEvents.onCommonSetup();
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            modEventBus.addListener(ClientEvents::creativeTabEvent);
             modEventBus.addListener(ClientEvents::onClientSetup);
             NeoForge.EVENT_BUS.addListener(ClientEvents::onItemTooltipEvent);
         }
@@ -99,9 +93,6 @@ public class Salt implements ModInitializer
         if (event.getEntity() instanceof Player player) {
             player.getFoodData().eat(additionalFoodValues.nutrition(),
                     additionalFoodValues.saturationModifier());
-            if (ModList.get().isLoaded("thirst") && Configuration.DEHYDRATED_WHEN_EATING_SALTED_STUFF.get()){
-                ThirstWasTakenCompat.dehydratedBySalt(pStack, player);
-            }
         } else {
             return;
         }
@@ -241,24 +232,19 @@ public class Salt implements ModInitializer
     public static ResourceLocation resource(String path) {
         return ResourceLocation.fromNamespaceAndPath(ID, path);
     }
-    public static ModelResourceLocation resourceModelStandalone(String path) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(ID, path));
-    }
 
     public static void registerDispenserBehaviors() {
         DispenserBlock.registerBehavior(Items.SALT, Melting.SALT_DISPENSER_BEHAVIOR);
     }
 
     public static class Advancements {
-        public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS =
-                DeferredRegister.create(Registries.TRIGGER_TYPE, Salt.ID);
+        public static final SaltEvaporationTrigger SALT_EVAPORATED = CriteriaTriggers.register("salt:salt_evaporated", new SaltEvaporationTrigger());
+        public static final SaltedFoodConsumedTrigger SALTED_FOOD_CONSUMED = CriteriaTriggers.register("salt:salted_food_consumed", new SaltedFoodConsumedTrigger());
+        public static final HarvestSaltCrystalTrigger HARVEST_SALT_CRYSTAL = CriteriaTriggers.register("salt:harvest_salt_crystal", new HarvestSaltCrystalTrigger());
 
-        public static final Supplier<SaltEvaporationTrigger> SALT_EVAPORATED =
-                TRIGGERS.register("salt_evaporated", SaltEvaporationTrigger::new);
-        public static final Supplier<SaltedFoodConsumedTrigger> SALTED_FOOD_CONSUMED =
-                TRIGGERS.register("salted_food_consumed", SaltedFoodConsumedTrigger::new);
-        public static final Supplier<HarvestSaltCrystalTrigger> HARVEST_SALT_CRYSTAL =
-                TRIGGERS.register("harvest_salt_crystal", HarvestSaltCrystalTrigger::new);
+        public static void init(){
+
+        }
     }
 
     public static class Sounds {
@@ -338,6 +324,10 @@ public class Salt implements ModInitializer
                     SMALL_SALT_BUD_HIT,
                     SMALL_SALT_BUD_FALL);
         }
+
+        public static void init(){
+
+        }
     }
 
     public static class ItemTags {
@@ -356,16 +346,20 @@ public class Salt implements ModInitializer
     }
 
     public static class BlockTags {
-        public static final TagKey<Block> HEATERS = net.minecraft.tags.BlockTags.create(
+        public static final TagKey<Block> HEATERS = create(
                 Salt.resource("heaters"));
-        public static final TagKey<Block> SALT_CLUSTER_GROWABLES = net.minecraft.tags.BlockTags.create(
+        public static final TagKey<Block> SALT_CLUSTER_GROWABLES = create(
                 Salt.resource("salt_cluster_growables"));
-        public static final TagKey<Block> SALT_DISSOLVABLES = net.minecraft.tags.BlockTags.create(
+        public static final TagKey<Block> SALT_DISSOLVABLES = create(
                 Salt.resource("salt_dissolvables"));
-        public static final TagKey<Block> MELTABLES = net.minecraft.tags.BlockTags.create(
+        public static final TagKey<Block> MELTABLES = create(
                 Salt.resource("meltables"));
-        public static final TagKey<Block> SALT_CLUSTER_REPLACEABLES = net.minecraft.tags.BlockTags.create(
+        public static final TagKey<Block> SALT_CLUSTER_REPLACEABLES = create(
                 Salt.resource("salt_cluster_replaceables"));
+
+        private static TagKey<Block> create(ResourceLocation string) {
+            return TagKey.create(Registries.BLOCK, string);
+        }
     }
 
     public static class BiomeTags {
@@ -382,24 +376,25 @@ public class Salt implements ModInitializer
                 SaltingRecipe.Serializer::new);
 
          */
-        public static final SaltingRecipe.Serializer RECIPE_SERIALIZERS = Registry.register(
+        public static final RecipeSerializer<SaltingRecipe> SALTING = Registry.register(
                 BuiltInRegistries.RECIPE_SERIALIZER,
                 ResourceLocation.fromNamespaceAndPath("salt", "salting"),
                 new SaltingRecipe.Serializer()
         );
 
-        public static final RecipeType<SaltingRecipe> SALTING = Registry.register(
-                BuiltInRegistries.RECIPE_TYPE,
-                ResourceLocation.fromNamespaceAndPath("salt", "upgrading"),
-                new RecipeType<SaltingRecipe>() { }
-        );
+        public static void init() {}
     }
 
     public static class WorldGenFeatures {
-        private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Salt.ID);
-        public static final DeferredHolder<Feature<?>, Feature<MineralDepositConfiguration>> MINERAL_DEPOSIT =
-                FEATURES.register("mineral_deposit",
-                        () -> new MineralDepositFeature(MineralDepositConfiguration.CODEC));
+        public static final Feature<MineralDepositConfiguration> MINERAL_DEPOSIT = Registry.register(
+                BuiltInRegistries.FEATURE,
+                ResourceLocation.fromNamespaceAndPath(Salt.ID, "mineral_deposit"),
+                new MineralDepositFeature(MineralDepositConfiguration.CODEC)
+        );
+
+        public static void init(){
+
+        }
     }
 
     public static class PlacedFeatures {
@@ -464,7 +459,7 @@ public class Salt implements ModInitializer
 
         public static void bootstrap(BootstrapContext<ConfiguredFeature<?,?>> context) {
             register(context, MINERAL_ROCK_SALT, WorldGenFeatures.MINERAL_DEPOSIT, new MineralDepositConfiguration(
-                    List.of(ROCK_SALT_STONE_BLOCKS, ROCK_SALT_DEEPSLATE_BLOCKS), ROCK_SALT_CLUSTERS));
+                    List.of(ROCK_SALT_STONE_BLOCKS.get(), ROCK_SALT_DEEPSLATE_BLOCKS.get()), ROCK_SALT_CLUSTERS.get()));
         }
 
         public static ResourceKey<ConfiguredFeature<?,?>> registerKey(String name) {

@@ -51,7 +51,7 @@ public class SaltJeiPlugin implements IModPlugin {
             registration.addRecipeCatalyst(new ItemStack(Items.CAULDRON), SALT_EVAPORATION_RECIPE_TYPE);
 
         if (isSaltCrystalGrowingEnabled())
-            registration.addRecipeCatalyst(new ItemStack(Salt.Items.RAW_ROCK_SALT_BLOCK.get()), SALT_CRYSTAL_GROWING_RECIPE_TYPE);
+            registration.addRecipeCatalyst(new ItemStack(Salt.Blocks.RAW_ROCK_SALT_BLOCK.asItem()), SALT_CRYSTAL_GROWING_RECIPE_TYPE);
     }
 
     @Override

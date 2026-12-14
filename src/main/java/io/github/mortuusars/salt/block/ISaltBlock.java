@@ -102,7 +102,7 @@ public interface ISaltBlock {
             return false;
 
         BlockState blockStateAbove = level.getBlockState(clusterPos);
-        return blockStateAbove.isAir() || (blockStateAbove.getBlock() instanceof SaltClusterBlock && !blockStateAbove.is(Salt.Blocks.SALT_CLUSTER.get()));
+        return blockStateAbove.isAir() || (blockStateAbove.getBlock() instanceof SaltClusterBlock && !blockStateAbove.is(Salt.Blocks.SALT_CLUSTER));
     }
 
     static void growCluster(BlockState state, BlockPos basePos, ServerLevel level) {
@@ -110,17 +110,17 @@ public interface ISaltBlock {
         BlockState prevState = level.getBlockState(clusterPos);
         BlockState clusterState;
         if (prevState.isAir())
-            clusterState = Salt.Blocks.SMALL_SALT_BUD.get().defaultBlockState();
-        else if (prevState.is(Salt.Blocks.SMALL_SALT_BUD.get()))
-            clusterState = Salt.Blocks.MEDIUM_SALT_BUD.get().defaultBlockState();
-        else if (prevState.is(Salt.Blocks.MEDIUM_SALT_BUD.get()))
-            clusterState = Salt.Blocks.LARGE_SALT_BUD.get().defaultBlockState();
+            clusterState = Salt.Blocks.SMALL_SALT_BUD.defaultBlockState();
+        else if (prevState.is(Salt.Blocks.SMALL_SALT_BUD))
+            clusterState = Salt.Blocks.MEDIUM_SALT_BUD.defaultBlockState();
+        else if (prevState.is(Salt.Blocks.MEDIUM_SALT_BUD))
+            clusterState = Salt.Blocks.LARGE_SALT_BUD.defaultBlockState();
         else
-            clusterState = Salt.Blocks.SALT_CLUSTER.get().defaultBlockState();
+            clusterState = Salt.Blocks.SALT_CLUSTER.defaultBlockState();
 
         level.setBlockAndUpdate(clusterPos, clusterState.setValue(SaltClusterBlock.FACING, Direction.UP));
 
-        level.playSound(null, clusterPos, Salt.Sounds.SALT_CLUSTER_FALL.get(),
+        level.playSound(null, clusterPos, Salt.Sounds.SALT_CLUSTER_FALL,
                 SoundSource.BLOCKS, 0.3f, level.random.nextFloat() * 0.3f + 0.75f);
 
         BlockState placedClusterState = level.getBlockState(clusterPos);

@@ -69,9 +69,9 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
             if (level instanceof ServerLevel serverLevel) {
                 dropContents(serverLevel, state, pos);
                 serverLevel.setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
-                serverLevel.playSound(null, pos, Salt.Sounds.SALT_CAULDRON_REMOVE_SALT.get(), SoundSource.BLOCKS, 0.8F, serverLevel.getRandom().nextFloat() * 0.2f + 0.9f);
+                serverLevel.playSound(null, pos, Salt.Sounds.SALT_CAULDRON_REMOVE_SALT, SoundSource.BLOCKS, 0.8F, serverLevel.getRandom().nextFloat() * 0.2f + 0.9f);
                 if (player instanceof ServerPlayer serverPlayer && !serverPlayer.isCreative())
-                    Salt.Advancements.SALT_EVAPORATED.get().trigger(serverPlayer);
+                    Salt.Advancements.SALT_EVAPORATED.trigger(serverPlayer);
             }
 
             return InteractionResult.sidedSuccess(level.isClientSide);
