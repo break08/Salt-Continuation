@@ -3,28 +3,33 @@
 	"id": "salt-continuation",
 	"version": "${version}",
 	"name": "Salt: Continuation",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Worth its weight in gold.",
 	"authors": [
-		"Me!"
+		"break08",
+		"mortuusars"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/the-salt-continuation",
+		"sources": "https://github.com/break08/Salt-Continuation/"
 	},
-	"license": "CC0-1.0",
-	"icon": "assets/salt-continuation/icon.png",
+	"license": "MIT",
+	"icon": "assets/salt/textures/item/salt.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"io.github.mortuusars.salt.SaltContinuation"
+			"io.github.mortuusars.salt.Salt"
+		],
+		"client": [
+			"io.github.mortuusars.salt.SaltClient"
 		]
 	},
 	"mixins": [
-		"salt-continuation.mixins.json"
+		"mixins.salt.json"
 	],
+	"accesswidener": "salt.classtweaker",
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~1.21.1",
+		"minecraft": ">=1.21.1",
 		"java": ">=21",
 		"fabric-api": "*"
 	}

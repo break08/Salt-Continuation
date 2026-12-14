@@ -1,13 +1,13 @@
 package io.github.mortuusars.salt.configuration;
 
 import com.mojang.logging.LogUtils;
+import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeModConfigEvents;
 import io.github.mortuusars.salt.Salting;
-import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -237,15 +237,15 @@ public class Configuration {
     }
 
     public static void init() {
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, COMMON);
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.CLIENT, CLIENT);
+        NeoForgeConfigRegistry.INSTANCE.register("salt", ModConfig.Type.COMMON, COMMON);
+        NeoForgeConfigRegistry.INSTANCE.register("salt", ModConfig.Type.CLIENT, CLIENT);
     }
 
-    public static void onConfigReload(final ModConfigEvent.Reloading ignoredEvent) {
+    public static void onConfigReload(final NeoForgeModConfigEvents.Reloading ignoredEvent) {
         updateIndividualFoodValues();
     }
 
-    public static void onConfigLoad(final ModConfigEvent.Loading ignoredEvent) {
+    public static void onConfigLoad(final NeoForgeModConfigEvents.Loading ignoredEvent) {
         updateIndividualFoodValues();
     }
 

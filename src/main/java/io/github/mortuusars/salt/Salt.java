@@ -3,23 +3,19 @@ package io.github.mortuusars.salt;
 import io.github.mortuusars.salt.advancement.HarvestSaltCrystalTrigger;
 import io.github.mortuusars.salt.advancement.SaltEvaporationTrigger;
 import io.github.mortuusars.salt.advancement.SaltedFoodConsumedTrigger;
-import io.github.mortuusars.salt.block.SaltBlock;
-import io.github.mortuusars.salt.block.SaltCauldronBlock;
-import io.github.mortuusars.salt.block.SaltClusterBlock;
-import io.github.mortuusars.salt.block.SaltSandBlock;
 import io.github.mortuusars.salt.compat.thirstwastaken.ThirstWasTakenCompat;
 import io.github.mortuusars.salt.configuration.Configuration;
 import io.github.mortuusars.salt.crafting.recipe.SaltingRecipe;
 import io.github.mortuusars.salt.event.ClientEvents;
 import io.github.mortuusars.salt.event.CommonEvents;
-import io.github.mortuusars.salt.item.SaltItem;
+import io.github.mortuusars.salt.init.Items;
 import io.github.mortuusars.salt.world.feature.MineralDepositFeature;
 import io.github.mortuusars.salt.world.feature.configurations.MineralDepositConfiguration;
+import net.fabricmc.api.ModInitializer;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -30,18 +26,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -50,38 +43,23 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.*;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.data.worldgen.BootstrapContext;
 
 import java.util.List;
 import java.util.function.Supplier;
 
-@Mod(Salt.ID)
-public class Salt
+public class Salt implements ModInitializer
 {
     public static final String ID = "salt";
 
-    public Salt(IEventBus modEventBus, ModContainer modContainer) {
+    @Override
+    public void onInitialize() {
         Configuration.init();
-        modEventBus.addListener(Configuration::onConfigLoad);
+        Configuration.onConfigLoad();
         modEventBus.addListener(Configuration::onConfigReload);
 
-        Blocks.BLOCKS.register(modEventBus);
-        Items.ITEMS.register(modEventBus);
+        io.github.mortuusars.salt.init.Blocks.init();
+        io.github.mortuusars.salt.init.Items.init();
         Sounds.SOUNDS.register(modEventBus);
         EntityTypes.ENTITY_TYPES.register(modEventBus);
         RecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
@@ -95,8 +73,6 @@ public class Salt
             modEventBus.addListener(ClientEvents::onClientSetup);
             NeoForge.EVENT_BUS.addListener(ClientEvents::onItemTooltipEvent);
         }
-
-        NeoForge.EVENT_BUS.register(this);
     }
 
     @SubscribeEvent
@@ -134,96 +110,6 @@ public class Salt
 
     public static void registerDispenserBehaviors() {
         DispenserBlock.registerBehavior(Items.SALT.get(), Melting.SALT_DISPENSER_BEHAVIOR);
-    }
-
-    public static class Blocks {
-        private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Salt.ID);
-
-        public static final DeferredBlock<ColoredFallingBlock> SALT_BLOCK = BLOCKS.register("salt_block",
-                () -> new SaltSandBlock(new ColorRGBA(0xe7d5cf), BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SAND)
-                        .mapColor(MapColor.COLOR_LIGHT_GRAY)
-                        .randomTicks()));
-
-        public static final DeferredBlock<SaltBlock> ROCK_SALT_ORE = BLOCKS.register("rock_salt_ore",
-                () -> new SaltBlock(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.COLOR_LIGHT_GRAY)
-                        .randomTicks()
-                        .strength(2.5F)
-                        .requiresCorrectToolForDrops()
-                        .sound(Salt.Sounds.Types.SALT)));
-        public static final DeferredBlock<SaltBlock> DEEPSLATE_ROCK_SALT_ORE = BLOCKS.register("deepslate_rock_salt_ore",
-                () -> new SaltBlock(net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE.get())
-                        .mapColor(MapColor.COLOR_GRAY)));
-
-        public static final DeferredBlock<SaltBlock> RAW_ROCK_SALT_BLOCK = BLOCKS.register("raw_rock_salt_block",
-                () -> new SaltBlock(BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE.get())
-                        .sound(Sounds.Types.SALT_CLUSTER)));
-
-        public static final DeferredBlock<SaltClusterBlock> SALT_CLUSTER = BLOCKS.register("salt_cluster",
-                () -> new SaltClusterBlock(7, 3, BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.COLOR_LIGHT_GRAY)
-                        .noOcclusion()
-                        .randomTicks()
-                        .strength(1.5F)
-                        .sound(Salt.Sounds.Types.SALT_CLUSTER)
-                        .lightLevel(state -> 3)
-                        .dynamicShape()));
-
-        public static final DeferredBlock<SaltClusterBlock> LARGE_SALT_BUD = BLOCKS.register("large_salt_bud",
-                () -> new SaltClusterBlock(5, 3, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
-                        .lightLevel(state -> 2)
-                        .sound(Sounds.Types.LARGE_SALT_BUD)));
-
-        public static final DeferredBlock<SaltClusterBlock> MEDIUM_SALT_BUD = BLOCKS.register("medium_salt_bud",
-                () -> new SaltClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
-                        .lightLevel(state -> 2)
-                        .sound(Sounds.Types.MEDIUM_SALT_BUD)));
-
-        public static final DeferredBlock<SaltClusterBlock> SMALL_SALT_BUD = BLOCKS.register("small_salt_bud",
-                () -> new SaltClusterBlock(3, 4, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
-                        .lightLevel(state -> 1)
-                        .sound(Sounds.Types.SMALL_SALT_BUD)));
-
-        public static final DeferredBlock<SaltCauldronBlock> SALT_CAULDRON = BLOCKS.register("salt_cauldron",
-                () -> new SaltCauldronBlock(Biome.Precipitation.RAIN, CauldronInteraction.EMPTY, BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.CAULDRON)));
-
-        public static final DeferredBlock<SaltBlock> SALT_LAMP = BLOCKS.register("salt_lamp",
-                () -> new SaltBlock(net.minecraft.world.level.block.Blocks.SPRUCE_SLAB.defaultBlockState(),
-                        BlockBehaviour.Properties.of()
-                                .mapColor(MapColor.COLOR_ORANGE)
-                                .sound(Salt.Sounds.Types.SALT)
-                                .randomTicks()
-                                .strength(2f)
-                                .lightLevel(blockState -> 15)));
-    }
-
-    public static class Items {
-        private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Salt.ID);
-        public static final DeferredItem<Item> SALT = ITEMS.register("salt",
-                () -> new SaltItem(new Item.Properties()));
-        public static final DeferredItem<Item> RAW_ROCK_SALT = ITEMS.register("raw_rock_salt",
-                () -> new Item(new Item.Properties()));
-
-        public static final DeferredItem<BlockItem> SALT_BLOCK = ITEMS.register("salt_block",
-                () -> new BlockItem(Salt.Blocks.SALT_BLOCK.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> ROCK_SALT_ORE = ITEMS.register("rock_salt_ore",
-                () -> new BlockItem(Salt.Blocks.ROCK_SALT_ORE.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> DEEPSLATE_ROCK_SALT_ORE = ITEMS.register("deepslate_rock_salt_ore",
-                () -> new BlockItem(Blocks.DEEPSLATE_ROCK_SALT_ORE.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> RAW_ROCK_SALT_BLOCK = ITEMS.register("raw_rock_salt_block",
-                () -> new BlockItem(Salt.Blocks.RAW_ROCK_SALT_BLOCK.get(), new Item.Properties()));
-
-        public static final DeferredItem<BlockItem> SALT_CLUSTER = ITEMS.register("salt_cluster",
-                () -> new BlockItem(Salt.Blocks.SALT_CLUSTER.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> LARGE_SALT_BUD = ITEMS.register("large_salt_bud",
-                () -> new BlockItem(Salt.Blocks.LARGE_SALT_BUD.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> MEDIUM_SALT_BUD = ITEMS.register("medium_salt_bud",
-                () -> new BlockItem(Salt.Blocks.MEDIUM_SALT_BUD.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> SMALL_SALT_BUD = ITEMS.register("small_salt_bud",
-                () -> new BlockItem(Salt.Blocks.SMALL_SALT_BUD.get(), new Item.Properties()));
-
-        public static final DeferredItem<BlockItem> SALT_LAMP = ITEMS.register("salt_lamp",
-                () -> new BlockItem(Blocks.SALT_LAMP.get(), new Item.Properties()));
     }
 
     public static class Advancements {
@@ -440,4 +326,5 @@ public class Salt
             context.register(key, new ConfiguredFeature<>(feature, configuration));
         }
     }
+
 }
