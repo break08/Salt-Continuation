@@ -78,7 +78,7 @@ public class SaltingRecipe extends CustomRecipe {
 
     @Override
     public @NotNull RecipeSerializer<?> getSerializer() {
-        return Salt.RecipeSerializers.SALTING.get();
+        return Salt.RecipeSerializers.SALTING;
     }
 
     @Override

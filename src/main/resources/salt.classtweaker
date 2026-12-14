@@ -1,1 +1,2 @@
 classTweaker v2 named
+accessible method net/minecraft/tags/BlockTags create (Ljava/lang/String;)Lnet/minecraft/tags/TagKey;
