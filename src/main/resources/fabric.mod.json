@@ -21,6 +21,9 @@
 		],
 		"client": [
 			"io.github.mortuusars.salt.SaltClient"
+		],
+		"appleskin": [
+			"io.github.mortuusars.salt.integration.AppleSkinHandler"
 		]
 	},
 	"mixins": [

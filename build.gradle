@@ -55,8 +55,13 @@ dependencies {
     modLocalRuntime "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
 
     // AppleSkin: API at compile time, full mod at dev runtime
-    modCompileOnly "squeek.appleskin:appleskin-fabric:${appleskin_version}:api"
-    modLocalRuntime "squeek.appleskin:appleskin-fabric:${appleskin_version}"
+    modCompileOnly ("squeek.appleskin:appleskin-fabric:${appleskin_version}"){
+        transitive = false
+    }
+
+    modLocalRuntime ("squeek.appleskin:appleskin-fabric:${appleskin_version}"){
+        exclude module: 'modmenu'
+    }
 
     modRuntimeOnly "maven.modrinth:7tEfOcA7:n8QZC7c9"
     modImplementation "maven.modrinth:ohNO6lps:N5qzq0XV"

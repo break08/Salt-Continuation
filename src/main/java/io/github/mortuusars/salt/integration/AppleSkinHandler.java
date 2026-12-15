@@ -15,18 +15,18 @@ public class AppleSkinHandler implements AppleSkinApi {
 
             Salting.FoodValue additionalFoodValue = Salting.getAdditionalFoodValue(foodStack);
 
-            event.modifiedFoodComponent = new FoodProperties(event.modifiedFoodProperties.nutrition() + additionalFoodValue.nutrition(),
+            event.modifiedFoodComponent = new FoodProperties(event.modifiedFoodComponent.nutrition() + additionalFoodValue.nutrition(),
                     event.modifiedFoodComponent.saturation() + additionalFoodValue.saturationModifier(),
                     true,
-                    event.modifiedFoodProperties.eatSeconds(),
-                    event.modifiedFoodProperties.usingConvertsTo(),
-                    event.modifiedFoodProperties.effects()
+                    event.modifiedFoodComponent.eatSeconds(),
+                    event.modifiedFoodComponent.usingConvertsTo(),
+                    event.modifiedFoodComponent.effects()
             );
         });
     }
 
     @Override
     public void registerEvents() {
-
+        onFoodValuesGetEvent();
     }
 }
