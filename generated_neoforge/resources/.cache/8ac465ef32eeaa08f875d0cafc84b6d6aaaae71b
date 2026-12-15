@@ -1,0 +1,8 @@
+// 1.21.1	2026-12-11T11:38:19.2947067	Tags for minecraft:block mod id salt
+ce2fe22495e9b3b907c288be56ab332b37f10773 data/minecraft/tags/block/mineable/pickaxe.json
+13d744566b47d21010e1decd44775c6e7b48c21d data/minecraft/tags/block/mineable/shovel.json
+1eb18f96910b2bd170a6ddb3b29cb0061bf9cacb data/salt/tags/block/heaters.json
+c4ddff3b14b52a1e6280bcfc66e63c208725fcd4 data/salt/tags/block/meltables.json
+494ea2778696c668337f230805ef6f88657f46ef data/salt/tags/block/salt_cluster_growables.json
+fadeb0d2eef6a573b6769f913014f6e46b1f7935 data/salt/tags/block/salt_cluster_replaceables.json
+cf3608bd187922aeb48c566c19e8482b0dca34c7 data/salt/tags/block/salt_dissolvables.json

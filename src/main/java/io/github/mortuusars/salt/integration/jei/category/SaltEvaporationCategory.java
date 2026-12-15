@@ -42,7 +42,7 @@ public class SaltEvaporationCategory implements IRecipeCategory<SaltEvaporationD
     public SaltEvaporationCategory(IGuiHelper guiHelper) {
         title = Salt.translate(LangKeys.JEI_CATEGORY_SALT_EVAPORATION);
         background = guiHelper.createDrawable(TEXTURE, 0, 0, 168, 90);
-        icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(Salt.Items.SALT.get()));
+        icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(Salt.Items.SALT));
     }
 
     @Override
@@ -62,7 +62,7 @@ public class SaltEvaporationCategory implements IRecipeCategory<SaltEvaporationD
         Item salt = BuiltInRegistries.ITEM.getTag(Salt.ItemTags.FORGE_SALTS)
                 .flatMap(set -> set.stream().findFirst())
                 .map(Holder::value)
-                .orElse(Salt.Items.SALT.get());
+                .orElse(Salt.Items.SALT);
 
         builder.addSlot(RecipeIngredientRole.OUTPUT, 122, 14)
                 .addItemStack(new ItemStack(salt));

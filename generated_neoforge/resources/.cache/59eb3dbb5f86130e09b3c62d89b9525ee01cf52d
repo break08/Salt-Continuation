@@ -1,0 +1,14 @@
+// 1.21.1	2026-12-11T11:38:19.2827144	Loot Tables
+a6fc8be526ba82ebc646713cccf4433af03d3e48 data/salt/loot_table/blocks/deepslate_rock_salt_ore.json
+7d5f13dd3f7b652e060e3c0e85e1aa60a7f515a4 data/salt/loot_table/blocks/large_salt_bud.json
+7264c0b081b9b4398c38e52999eaf56ac1dfb52e data/salt/loot_table/blocks/medium_salt_bud.json
+b8c6130f75ddbb9347185e9e8cdb56152f20138a data/salt/loot_table/blocks/raw_rock_salt_block.json
+b37c1c018b1dfc06ce4d55100ceacc3c73b21106 data/salt/loot_table/blocks/rock_salt_ore.json
+ec59b6fa21352dc581eb2135f33f3cc8a96da35c data/salt/loot_table/blocks/salt_block.json
+14bc05e2f420507cadcee9cc4291868b2300fea8 data/salt/loot_table/blocks/salt_cauldron.json
+004c368f9b41d5ea5d7f7776d55e31cb93a71ecc data/salt/loot_table/blocks/salt_cluster.json
+36439dcaefa9c6eebb9c938402d9dd2b78b517ca data/salt/loot_table/blocks/salt_lamp.json
+5dda618e46b5e7cd1fc40904a8b2636eb77382ea data/salt/loot_table/blocks/small_salt_bud.json
+66615b96189c79b0bca2bc4dca15e4c1c3d109f8 data/salt/loot_table/cauldron_evaporation/salt_full.json
+822a9d4743d15528749a565e0d39532a938219a4 data/salt/loot_table/cauldron_evaporation/salt_level_1.json
+4dd08b18de35f11ec7a3be058acb32e15eeb6b3c data/salt/loot_table/cauldron_evaporation/salt_level_2.json

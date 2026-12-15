@@ -1,0 +1,15 @@
+// 1.21.1	2026-12-11T12:59:13.1069455	Recipes
+67dfef464b96b20878bc6da5277c4d18e8e7633e data/salt/advancement/recipes/decorations/raw_rock_salt_block.json
+87ba4b47309483302b318920c13f6791dfa0ac57 data/salt/advancement/recipes/decorations/salt_lamp.json
+9ed3ba71758f78997001d2db5430d98fa10f1173 data/salt/advancement/recipes/decorations/salt_packing.json
+f4fa3abed93d3c9ccc7d1055293247efe0080bbe data/salt/advancement/recipes/misc/gunpowder.json
+04e7d65641adffa854c65b6b45761ae2e920bce8 data/salt/advancement/recipes/misc/raw_rock_salt.json
+5f3dae9fc6631cffcbf029c1e1049b361e2aca64 data/salt/advancement/recipes/misc/salt_from_raw_rock_salt.json
+0bafdd884cede3b4e84afab27c6e19c794f109e3 data/salt/advancement/recipes/misc/salt_unpacking.json
+0fe543865195ab522ad9100547ffc4ea06207280 data/salt/recipe/gunpowder.json
+3648290dbf5296f6790a682c3b3cbaed73690e43 data/salt/recipe/raw_rock_salt.json
+c6e9227fbd9d050d8653d0433b27b8f6160e26d1 data/salt/recipe/raw_rock_salt_block.json
+24a4be3a649b85a5cb390f4ee22788307880d2a4 data/salt/recipe/salt_from_raw_rock_salt.json
+d07763191e5fa899b4db11cf47a6e55fccf3c7d7 data/salt/recipe/salt_lamp.json
+561a514d6b22cc1b3de1d39be82c2674951738c9 data/salt/recipe/salt_packing.json
+6c60c33ae719c86351b871c1bbe524d76534b42c data/salt/recipe/salt_unpacking.json

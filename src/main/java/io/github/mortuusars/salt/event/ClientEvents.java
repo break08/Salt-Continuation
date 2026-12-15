@@ -16,6 +16,7 @@ public class ClientEvents {
 
     public static void onClientSetup() {
         registerModels();
+        onItemTooltipEvent();
         VillagerEvents.onVillagerTrades();
     }
 

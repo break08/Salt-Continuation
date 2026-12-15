@@ -24,6 +24,9 @@
 		],
 		"appleskin": [
 			"io.github.mortuusars.salt.integration.AppleSkinHandler"
+		],
+		"fabric-datagen": [
+			""
 		]
 	},
 	"mixins": [

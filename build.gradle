@@ -123,3 +123,9 @@ publishing {
 loom {
     accessWidenerPath = file("src/main/resources/salt.classtweaker")
 }
+
+fabricApi {
+    configureDataGeneration() {
+        client = true
+    }
+}

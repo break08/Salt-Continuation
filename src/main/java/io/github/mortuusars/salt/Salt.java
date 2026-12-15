@@ -76,13 +76,8 @@ public class Salt implements ModInitializer
         Advancements.init();
         CommonEvents.onCommonSetup();
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            modEventBus.addListener(ClientEvents::onClientSetup);
-            NeoForge.EVENT_BUS.addListener(ClientEvents::onItemTooltipEvent);
-        }
     }
 
-    @SubscribeEvent
     public void finishEat(LivingEntityUseItemEvent.Finish event){
         ItemStack pStack = event.getItem();
         FoodProperties foodProperties = pStack.get(DataComponents.FOOD);
