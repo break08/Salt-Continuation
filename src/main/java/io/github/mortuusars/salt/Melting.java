@@ -95,10 +95,10 @@ public class Melting {
         Vec3 center = Vec3.atCenterOf(pos);
         RandomSource random = level.getRandom();
 
-        level.playSound(null, center.x, center.y, center.z, Salt.Sounds.MELT.get(), SoundSource.BLOCKS, 0.9f,
+        level.playSound(null, center.x, center.y, center.z, Salt.Sounds.MELT, SoundSource.BLOCKS, 0.9f,
                 random.nextFloat() * 0.2f + 0.9f);
 
-        level.playSound(null, center.x, center.y, center.z, Salt.Sounds.SALT_DISSOLVE.get(), SoundSource.BLOCKS, 0.9f,
+        level.playSound(null, center.x, center.y, center.z, Salt.Sounds.SALT_DISSOLVE, SoundSource.BLOCKS, 0.9f,
                 random.nextFloat() * 0.2f + 0.9f);
 
         BlockParticleOption particleType = new BlockParticleOption(ParticleTypes.BLOCK, oldState);

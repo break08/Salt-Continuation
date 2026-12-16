@@ -76,7 +76,7 @@ public class Dissolving {
         Vec3 center = Vec3.atCenterOf(pos);
         RandomSource random = level.getRandom();
 
-        level.playSound(null, center.x, center.y, center.z, Salt.Sounds.SALT_DISSOLVE.get(), SoundSource.BLOCKS, 1f, random.nextFloat() * 0.2f + 0.9f);
+        level.playSound(null, center.x, center.y, center.z, Salt.Sounds.SALT_DISSOLVE, SoundSource.BLOCKS, 1f, random.nextFloat() * 0.2f + 0.9f);
 
         for (int i = 0; i < 6; i++) {
             level.sendParticles(ParticleTypes.SPIT, center.x + random.nextGaussian() * 0.35f,

@@ -24,13 +24,13 @@ public class Evaporation {
         level.addParticle(ParticleTypes.BUBBLE, x, y, z, 0f, 0.08f, 0f);
 
         level.playLocalSound(x, y, z,
-                Salt.Sounds.BUBBLE_POP.get(), SoundSource.BLOCKS, 0.35f, 0.4f + random.nextFloat() * 0.5f, false);
+                Salt.Sounds.BUBBLE_POP, SoundSource.BLOCKS, 0.35f, 0.4f + random.nextFloat() * 0.5f, false);
     }
 
     public static void evaporateWaterAndFormSalt(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        level.setBlockAndUpdate(pos, Salt.Blocks.SALT_CAULDRON.get().withPropertiesOf(state));
+        level.setBlockAndUpdate(pos, Salt.Blocks.SALT_CAULDRON.withPropertiesOf(state));
 
-        level.playSound(null, pos, Salt.Sounds.CAULDRON_EVAPORATE.get(),
+        level.playSound(null, pos, Salt.Sounds.CAULDRON_EVAPORATE,
                 SoundSource.BLOCKS, 0.8f, level.getRandom().nextFloat() * 0.2f + 0.9f);
 
         for (int i = 0; i < 4; i++) {
