@@ -27,7 +27,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
@@ -59,7 +58,7 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     }
 
     @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+    public @NotNull BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (player instanceof ServerPlayer serverPlayer && level instanceof ServerLevel serverLevel
                 && !player.isCreative()
                 && Configuration.SALT_CLUSTER_GROWING_ENABLED.get()
@@ -69,7 +68,7 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
             Salt.Advancements.HARVEST_SALT_CRYSTAL.trigger(serverPlayer);
         }
 
-        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override

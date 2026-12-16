@@ -15,6 +15,9 @@ import io.github.mortuusars.salt.item.SaltItem;
 import io.github.mortuusars.salt.world.feature.MineralDepositFeature;
 import io.github.mortuusars.salt.world.feature.configurations.MineralDepositConfiguration;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
@@ -33,6 +36,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
@@ -76,24 +81,25 @@ public class Salt implements ModInitializer
         Advancements.init();
         CommonEvents.onCommonSetup();
 
+        finishEat();
     }
 
-    public void finishEat(LivingEntityUseItemEvent.Finish event){
-        ItemStack pStack = event.getItem();
-        FoodProperties foodProperties = pStack.get(DataComponents.FOOD);
-        if (!Salting.isSalted(pStack) || foodProperties == null)
-            return;
-        Salting.FoodValue additionalFoodValues = Salting.getAdditionalFoodValue(pStack);
+    public void finishEat(){
+        UseItemCallback.EVENT.register((player, level, hand) -> {
+            ItemStack pStack = player.getUseItem();
+            FoodProperties foodProperties = pStack.get(DataComponents.FOOD);
+            if (!Salting.isSalted(pStack) || foodProperties == null)
+                return InteractionResultHolder.pass(pStack);
+            Salting.FoodValue additionalFoodValues = Salting.getAdditionalFoodValue(pStack);
 
-        if (event.getEntity() instanceof Player player) {
             player.getFoodData().eat(additionalFoodValues.nutrition(),
                     additionalFoodValues.saturationModifier());
-        } else {
-            return;
-        }
 
-        if (event.getEntity() instanceof ServerPlayer serverPlayer && !serverPlayer.isCreative())
-            Salt.Advancements.SALTED_FOOD_CONSUMED.get().trigger(serverPlayer);
+            if (player instanceof ServerPlayer serverPlayer && !serverPlayer.isCreative())
+                Salt.Advancements.SALTED_FOOD_CONSUMED.trigger(serverPlayer);
+
+            return InteractionResultHolder.success(pStack);
+        });
     }
 
     public static class Blocks {

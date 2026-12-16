@@ -1,5 +1,6 @@
 classTweaker v2 named
 accessible method net/minecraft/tags/BlockTags create (Ljava/lang/String;)Lnet/minecraft/tags/TagKey;
 accessible field net/minecraft/world/level/block/state/BlockBehaviour isRandomlyTicking Z
+mutable field net/minecraft/world/level/block/state/BlockBehaviour isRandomlyTicking Z
 accessible method net/minecraft/world/level/block/PointedDripstoneBlock canDripThrough (Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z
 accessible method net/minecraft/world/level/block/CauldronBlock shouldHandlePrecipitation (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/biome/Biome$Precipitation;)Z
