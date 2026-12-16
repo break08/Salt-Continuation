@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "salt-continuation",
+	"id": "salt",
 	"version": "${version}",
 	"name": "Salt: Continuation",
 	"description": "Worth its weight in gold.",
@@ -31,7 +31,7 @@
 	],
 	"accesswidener": "salt.classtweaker",
 	"depends": {
-		"fabricloader": ">=0.20.1",
+		"fabricloader": ">=0.19",
 		"minecraft": ">=1.21.1",
 		"java": ">=21",
 		"fabric-api": "*"

@@ -29,6 +29,7 @@ public class Configuration {
     public static final ModConfigSpec.BooleanValue DISSOLVING_FLUID_SOURCE_CONVERSION;
     public static final ModConfigSpec.BooleanValue DISSOLVING_IN_RAIN;
     public static final ModConfigSpec.DoubleValue DISSOLVING_IN_RAIN_CHANCE;
+    public static final ModConfigSpec.BooleanValue INSTANT_DISSOLVING_SALT_ITEM_WHEN_DROPPING_IN_WATER;
 
     // Melting
     public static final ModConfigSpec.BooleanValue MELTING_ITEM_ENABLED;
@@ -110,6 +111,10 @@ public class Configuration {
                 .comment("Chance of salt blocks dissolving in rain on random tick. 1.0 = first random tick. 0.0 = never.")
                 .defineInRange("SaltDissolvingInRainChance", 0.15d, 0.0d, 1.0d);
 
+        INSTANT_DISSOLVING_SALT_ITEM_WHEN_DROPPING_IN_WATER = builder
+                .comment("Salt Item will dissolve when dropping it into water, Salted food will turn into normal food")
+                .define("InstantDissolvingSaltItem", true);
+
         builder.pop();
 
 
@@ -181,7 +186,7 @@ public class Configuration {
 
         builder.pop();
 
-        builder.push("Thirst was Taken Compat");
+        builder.push("Dehydration Compat");
 
         DEHYDRATED_WHEN_EATING_SALTED_STUFF = builder
                 .comment("Should player be dehydrated when eating salted food.")

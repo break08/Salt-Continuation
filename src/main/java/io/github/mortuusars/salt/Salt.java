@@ -9,46 +9,38 @@ import io.github.mortuusars.salt.block.SaltClusterBlock;
 import io.github.mortuusars.salt.block.SaltSandBlock;
 import io.github.mortuusars.salt.configuration.Configuration;
 import io.github.mortuusars.salt.crafting.recipe.SaltingRecipe;
-import io.github.mortuusars.salt.event.ClientEvents;
 import io.github.mortuusars.salt.event.CommonEvents;
 import io.github.mortuusars.salt.item.SaltItem;
 import io.github.mortuusars.salt.world.feature.MineralDepositFeature;
 import io.github.mortuusars.salt.world.feature.configurations.MineralDepositConfiguration;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteraction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.random.SimpleWeightedRandomList;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -81,26 +73,12 @@ public class Salt implements ModInitializer
         Advancements.init();
         CommonEvents.onCommonSetup();
 
-        finishEat();
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                PlacedFeatures.MINERAL_ROCK_SALT_PLACED_KEY);
     }
 
-    public void finishEat(){
-        UseItemCallback.EVENT.register((player, level, hand) -> {
-            ItemStack pStack = player.getUseItem();
-            FoodProperties foodProperties = pStack.get(DataComponents.FOOD);
-            if (!Salting.isSalted(pStack) || foodProperties == null)
-                return InteractionResultHolder.pass(pStack);
-            Salting.FoodValue additionalFoodValues = Salting.getAdditionalFoodValue(pStack);
-
-            player.getFoodData().eat(additionalFoodValues.nutrition(),
-                    additionalFoodValues.saturationModifier());
-
-            if (player instanceof ServerPlayer serverPlayer && !serverPlayer.isCreative())
-                Salt.Advancements.SALTED_FOOD_CONSUMED.trigger(serverPlayer);
-
-            return InteractionResultHolder.success(pStack);
-        });
-    }
 
     public static class Blocks {
         public static final ColoredFallingBlock SALT_BLOCK = register("salt_block",

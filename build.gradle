@@ -64,11 +64,18 @@ dependencies {
     }
 
     modRuntimeOnly "maven.modrinth:7tEfOcA7:n8QZC7c9"
+
     modImplementation "maven.modrinth:ohNO6lps:N5qzq0XV"
 
-    // For more info:
-    // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
-    // http://www.gradle.org/docs/current/userguide/dependency_management.html
+    // Dehydration
+    modImplementation "maven.modrinth:qWDh3G0p:Ls1nAcYc"
+
+    // Prevent fck game to crash
+    implementation "com.electronwill.night-config:core:3.8.0"
+    implementation "com.electronwill.night-config:toml:3.8.0"
+
+    // Impl depend: Cloth Config API
+    modRuntimeOnly "maven.modrinth:9s6osm5g:cJ3qekXn"
 }
 
 processResources {

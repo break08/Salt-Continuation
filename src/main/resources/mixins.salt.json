@@ -6,10 +6,12 @@
   "mixins": [
     "BlockBehaviourMixin",
     "BlockMixin",
+    "ItemEntityMixin",
     "ItemModelMesherForgeMixin",
     "LayeredCauldronBlockMixin",
     "PointedDripstoneBlockMixin",
-    "WaterCauldronMixin"
+    "WaterCauldronMixin",
+    "WhyDidYouNotWorkLol"
   ],
   "plugin": "io.github.mortuusars.salt.MixinPlugin",
   "injectors": {

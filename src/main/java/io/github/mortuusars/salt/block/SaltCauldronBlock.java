@@ -39,6 +39,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -59,7 +60,7 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
     public void destroy(@NotNull LevelAccessor level, @NotNull BlockPos pos, @NotNull BlockState state) {
         super.destroy(level, pos, state);
         if (level instanceof ServerLevel serverLevel)
-            dropContents(serverLevel, state, pos);
+            dropContents(serverLevel, state, pos, null);
     }
 
     @Override
@@ -67,7 +68,7 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
                                                      Player player, BlockHitResult hit) {
         if (player.getMainHandItem().isEmpty()) {
             if (level instanceof ServerLevel serverLevel) {
-                dropContents(serverLevel, state, pos);
+                dropContents(serverLevel, state, pos, player);
                 serverLevel.setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
                 serverLevel.playSound(null, pos, Salt.Sounds.SALT_CAULDRON_REMOVE_SALT, SoundSource.BLOCKS, 0.8F, serverLevel.getRandom().nextFloat() * 0.2f + 0.9f);
                 if (player instanceof ServerPlayer serverPlayer && !serverPlayer.isCreative())
@@ -80,14 +81,17 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
         return super.useWithoutItem(state, level, pos, player, hit);
     }
 
-    protected void dropContents(ServerLevel level, BlockState state, BlockPos pos) {
+    protected void dropContents(ServerLevel level, BlockState state, BlockPos pos, @Nullable  Player player) {
         ResourceLocation lootTablePath = Salt.resource("cauldron_evaporation/salt_" + getFullnessString(state));
         ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, lootTablePath);
         LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(key);
 
         LootParams lootParams = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                .create(LootContextParamSets.EMPTY);
+                .withParameter(LootContextParams.BLOCK_STATE, state)
+                .withParameter(LootContextParams.TOOL, new ItemStack(Salt.Items.SALT))
+                .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
+                .create(LootContextParamSets.BLOCK);
 
         List<ItemStack> randomItems = lootTable.getRandomItems(lootParams);
 

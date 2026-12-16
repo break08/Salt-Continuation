@@ -37,6 +37,13 @@ public class Salting {
         return itemStack;
     }
 
+    public static ItemStack unSalted(ItemStack itemStack) {
+        CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        tag.putBoolean(SALTED_KEY, false);
+        itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return itemStack;
+    }
+
     public static FoodValue getAdditionalFoodValue(ItemStack stack) {
         @Nullable FoodValue foodValue = Configuration.FOOD_VALUES.get(Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(stack.getItem()))
                 .toString());
