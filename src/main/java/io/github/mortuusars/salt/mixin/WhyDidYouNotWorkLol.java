@@ -29,8 +29,8 @@ public class WhyDidYouNotWorkLol {
                 return;
             Salting.FoodValue additionalFoodValues = Salting.getAdditionalFoodValue(pStack);
 
-            player.getFoodData().eat(foodProperties.nutrition() + additionalFoodValues.nutrition(),
-                    foodProperties.saturation() + additionalFoodValues.saturationModifier());
+            player.getFoodData().eat(additionalFoodValues.nutrition(),
+                    additionalFoodValues.saturationModifier());
 
             if (FabricLoader.getInstance().isModLoaded("dehydration") && Configuration.DEHYDRATED_WHEN_EATING_SALTED_STUFF.get()){
                 DehydrationCompat.dehydrating(player);
