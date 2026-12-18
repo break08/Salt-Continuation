@@ -23,7 +23,12 @@ public class Salting {
     private static final String SALTED_KEY = "Salted";
 
     public static boolean isSalted(ItemStack itemStack) {
-        return itemStack.has(DataComponents.CUSTOM_DATA) && itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains(SALTED_KEY);
+        CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (!tag.getBoolean(SALTED_KEY)){
+            tag.remove(SALTED_KEY);
+            itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        }
+        return itemStack.has(DataComponents.CUSTOM_DATA) && itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains(SALTED_KEY) ;
     }
 
     /**
@@ -32,6 +37,13 @@ public class Salting {
     public static ItemStack setSalted(ItemStack itemStack) {
         CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         tag.putBoolean(SALTED_KEY, true);
+        itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return itemStack;
+    }
+
+    public static ItemStack unSalted(ItemStack itemStack) {
+        CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        tag.remove(SALTED_KEY);
         itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         return itemStack;
     }

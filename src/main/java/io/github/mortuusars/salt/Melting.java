@@ -87,7 +87,7 @@ public class Melting {
         BlockState oldState = level.getBlockState(pos);
         BlockState newState = Blocks.AIR.defaultBlockState();
 
-        if (Configuration.MELTING_PLACES_WATER.get() && level.dimensionType().ultraWarm())
+        if (Configuration.MELTING_PLACES_WATER.get() && !level.dimensionType().ultraWarm())
             newState = Blocks.WATER.defaultBlockState();
 
         level.setBlockAndUpdate(pos, newState);
