@@ -179,8 +179,6 @@ dependencies {
     compileOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}:api"
     localRuntime "squeek.appleskin:appleskin-neoforge:${appleskin_version}"
 
-    implementation "maven.modrinth:iUheEnjm:YqPoqXIx"
-
     // Locally sourced extra mods for runtime (i.e. testing) - thanks AE2 for this idea
     // Put jars into ./extra-mods-1.21.1/ named like  modname-version.jar
     for (extraModJar in fileTree(dir: extraModsDir, include: '*.jar')) {
