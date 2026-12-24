@@ -4,10 +4,14 @@ import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.Salting;
 import io.github.mortuusars.salt.client.LangKeys;
 import io.github.mortuusars.salt.integration.AppleSkinHandler;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.model.QuadCollection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -15,15 +19,20 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.List;
 
-@EventBusSubscriber(modid = Salt.ID, bus = EventBusSubscriber.Bus.MOD)
-public class ClientEvents {
+import static io.github.mortuusars.salt.Salt.ID;
 
+@EventBusSubscriber(modid = ID)
+public class ClientEvents {
+    public static final StandaloneModelKey<QuadCollection> SALT_OVERLAY =
+            new StandaloneModelKey<>(() -> "salt:salt_overlay");
     public static void creativeTabEvent(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(Salt.Items.SALT);
@@ -53,8 +62,10 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void registerModels(ModelEvent.RegisterAdditional event) {
-        event.register(Salt.resourceModelStandalone("item/salted_overlay"));
+    public static void registerModels(ModelEvent.RegisterStandalone event) {
+        event.register(SALT_OVERLAY, SimpleUnbakedStandaloneModel.quadCollection(
+                Identifier.fromNamespaceAndPath("salt", "item/salt_overlay")
+        ));
     }
 
     public static void onItemTooltipEvent(ItemTooltipEvent event) {
@@ -63,7 +74,7 @@ public class ClientEvents {
             List<Component> toolTip = event.getToolTip();
             Salting.FoodValue additionalFoodValue = Salting.getAdditionalFoodValue(itemStack);
             toolTip.add(!toolTip.isEmpty() ? 1 : 0, SaltedTooltip.get(additionalFoodValue.nutrition(),
-                    additionalFoodValue.saturationModifier(), Screen.hasShiftDown() && !ModList.get().isLoaded("appleskin")));
+                    additionalFoodValue.saturationModifier(), Minecraft.getInstance().hasShiftDown() && !ModList.get().isLoaded("appleskin")));
         }
     }
 

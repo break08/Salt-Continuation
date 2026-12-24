@@ -7,7 +7,6 @@ import io.github.mortuusars.salt.block.SaltBlock;
 import io.github.mortuusars.salt.block.SaltCauldronBlock;
 import io.github.mortuusars.salt.block.SaltClusterBlock;
 import io.github.mortuusars.salt.block.SaltSandBlock;
-import io.github.mortuusars.salt.compat.thirstwastaken.ThirstWasTakenCompat;
 import io.github.mortuusars.salt.configuration.Configuration;
 import io.github.mortuusars.salt.crafting.recipe.SaltingRecipe;
 import io.github.mortuusars.salt.event.ClientEvents;
@@ -16,7 +15,6 @@ import io.github.mortuusars.salt.item.SaltItem;
 import io.github.mortuusars.salt.world.feature.MineralDepositFeature;
 import io.github.mortuusars.salt.world.feature.configurations.MineralDepositConfiguration;
 import net.minecraft.advancements.CriterionTrigger;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.cauldron.CauldronInteraction;
@@ -26,12 +24,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ColorRGBA;
-import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -55,7 +52,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
@@ -89,7 +85,7 @@ public class Salt
         Advancements.TRIGGERS.register(modEventBus);
         modEventBus.addListener(CommonEvents::onCommonSetup);
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modEventBus.addListener(ClientEvents::creativeTabEvent);
             modEventBus.addListener(ClientEvents::onClientSetup);
             NeoForge.EVENT_BUS.addListener(ClientEvents::onItemTooltipEvent);
@@ -109,9 +105,6 @@ public class Salt
         if (event.getEntity() instanceof Player player) {
             player.getFoodData().eat(additionalFoodValues.nutrition(),
                     additionalFoodValues.saturationModifier());
-            if (ModList.get().isLoaded("thirst") && Configuration.DEHYDRATED_WHEN_EATING_SALTED_STUFF.get()){
-                ThirstWasTakenCompat.dehydratedBySalt(pStack, player);
-            }
         } else {
             return;
         }
@@ -124,11 +117,8 @@ public class Salt
         return Component.translatable(key, args);
     }
 
-    public static ResourceLocation resource(String path) {
-        return ResourceLocation.fromNamespaceAndPath(ID, path);
-    }
-    public static ModelResourceLocation resourceModelStandalone(String path) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(ID, path));
+    public static Identifier resource(String path) {
+        return Identifier.fromNamespaceAndPath(ID, path);
     }
 
     public static void registerDispenserBehaviors() {
@@ -278,7 +268,7 @@ public class Salt
 
         private static DeferredHolder<SoundEvent, SoundEvent> registerBlockSound(String name) {
             return SOUNDS.register(name, () ->
-                    SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(Salt.ID, name)));
+                    SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Salt.ID, name)));
         }
         public static class Types {
             public static final SoundType SALT = new SoundType(1.0f, 1.0f,
@@ -322,9 +312,9 @@ public class Salt
                 Salt.resource("can_be_salted"));
 
         public static final TagKey<Item> FORGE_SALTS = net.minecraft.tags.ItemTags.create(
-                ResourceLocation.fromNamespaceAndPath("c", "salts"));
+                Identifier.fromNamespaceAndPath("c", "salts"));
         public static final TagKey<Item> FORGE_TORCHES = net.minecraft.tags.ItemTags.create(
-                ResourceLocation.parse("c:torches"));
+                Identifier.parse("c:torches"));
     }
 
     public static class BlockTags {
@@ -402,21 +392,21 @@ public class Salt
         public static final ResourceKey<ConfiguredFeature<?, ?>> MINERAL_ROCK_SALT = registerKey("mineral_rock_salt");
 
         private static final Supplier<MineralDepositConfiguration.DepositBlockStateInfo> ROCK_SALT_STONE_BLOCKS = () -> MineralDepositConfiguration.blockStateInfo(
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                new WeightedStateProvider(net.minecraft.util.random.WeightedList.<BlockState>builder()
                         .add(Blocks.ROCK_SALT_ORE.get().defaultBlockState(), 8)
                         .add(Blocks.RAW_ROCK_SALT_BLOCK.get().defaultBlockState(), 1)
                         .build()),
                 new TagMatchTest(net.minecraft.tags.BlockTags.STONE_ORE_REPLACEABLES));
 
         private static final Supplier<MineralDepositConfiguration.DepositBlockStateInfo> ROCK_SALT_DEEPSLATE_BLOCKS = () -> MineralDepositConfiguration.blockStateInfo(
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                new WeightedStateProvider(net.minecraft.util.random.WeightedList.<BlockState>builder()
                         .add(Blocks.DEEPSLATE_ROCK_SALT_ORE.get().defaultBlockState(), 8)
                         .add(Blocks.RAW_ROCK_SALT_BLOCK.get().defaultBlockState(), 1)
                         .build()),
                 new TagMatchTest(net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES));
 
         private static final Supplier<MineralDepositConfiguration.DepositBlockStateInfo> ROCK_SALT_CLUSTERS = () -> MineralDepositConfiguration.blockStateInfo(
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                new WeightedStateProvider(net.minecraft.util.random.WeightedList.<BlockState>builder()
                         .add(Blocks.SALT_CLUSTER.get().defaultBlockState(), 16)
                         .add(Blocks.LARGE_SALT_BUD.get().defaultBlockState(), 2)
                         .add(Blocks.MEDIUM_SALT_BUD.get().defaultBlockState(), 1)

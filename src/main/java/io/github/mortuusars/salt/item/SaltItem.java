@@ -48,7 +48,7 @@ public class SaltItem extends Item {
             Player player = context.getPlayer();
             if (!Objects.requireNonNull(player).isCreative())
                 context.getItemInHand().shrink(1);
-            return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+            return InteractionResult.SUCCESS;
         }
 
         return super.useOn(context);

@@ -3,8 +3,9 @@ package io.github.mortuusars.salt.event;
 import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.configuration.Configuration;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import net.minecraft.world.entity.npc.VillagerProfession;
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -24,13 +25,15 @@ public class VillagerEvents {
             return;
 
         Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
-        VillagerProfession profession = event.getType();
-        if (profession.name().equals("butcher")) {
-            trades.get(1).add(emeraldForItemsTrade(Salt.Items.SALT.get(), 18, 12, 2));
-            trades.get(1).add(emeraldForItemsTrade(Salt.Items.SALT.get(), 8, 16, 2));
-            trades.get(3).add(itemForEmeraldTrade(Salt.Items.SALT.get(), 14, 5, 10, 6));
-            trades.get(3).add(itemForEmeraldTrade(Salt.Items.SALT.get(), 8, 3, 12, 6));
-        }
+        BuiltInRegistries.VILLAGER_PROFESSION.get(event.getType()).ifPresent(butcher -> {
+            VillagerProfession profession = butcher.value();
+            if (BuiltInRegistries.VILLAGER_PROFESSION.wrapAsHolder(profession).is(VillagerProfession.BUTCHER)) {
+                trades.get(1).add(emeraldForItemsTrade(Salt.Items.SALT.get(), 18, 12, 2));
+                trades.get(1).add(emeraldForItemsTrade(Salt.Items.SALT.get(), 8, 16, 2));
+                trades.get(3).add(itemForEmeraldTrade(Salt.Items.SALT.get(), 14, 5, 10, 6));
+                trades.get(3).add(itemForEmeraldTrade(Salt.Items.SALT.get(), 8, 3, 12, 6));
+            }
+        });
     }
 
     private static BasicItemListing emeraldForItemsTrade(ItemLike item, int count, int maxTrades, int xp) {

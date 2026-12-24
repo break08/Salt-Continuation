@@ -112,7 +112,7 @@ public class Configuration {
 
         INSTANT_DISSOLVING_SALT_ITEM_WHEN_DROPPING_IN_WATER = builder
                 .comment("Salt Item will dissolve when dropping it into water, Salted food will turn into normal food")
-                .define("InstantDissolvingSaltItem", true);
+                .define("InstantDissolvingSaltItem", false);
 
         builder.pop();
 

@@ -17,10 +17,7 @@ public class AppleSkinHandler {
 
         event.modifiedFoodProperties = new FoodProperties(event.modifiedFoodProperties.nutrition() + additionalFoodValue.nutrition(),
                 event.modifiedFoodProperties.saturation() + additionalFoodValue.saturationModifier(),
-                true,
-                event.modifiedFoodProperties.eatSeconds(),
-                event.modifiedFoodProperties.usingConvertsTo(),
-                event.modifiedFoodProperties.effects()
+                true
         );
     }
 }

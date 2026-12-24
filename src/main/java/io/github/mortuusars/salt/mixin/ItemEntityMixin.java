@@ -25,7 +25,7 @@ public class ItemEntityMixin {
                 && itemEntity.isInWaterOrRain()
                 && itemEntity.level() instanceof ServerLevel sLevel
         ){
-            itemEntity.kill();
+            itemEntity.kill(sLevel);
             Vec3 center = Vec3.atCenterOf(itemEntity.blockPosition());
             RandomSource random = itemEntity.level().getRandom();
             itemEntity.level().playSound(null, center.x, center.y, center.z, Salt.Sounds.MELT, SoundSource.BLOCKS, 0.9f,

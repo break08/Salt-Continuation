@@ -24,7 +24,7 @@ public class Salting {
 
     public static boolean isSalted(ItemStack itemStack) {
         CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        if (!tag.getBoolean(SALTED_KEY)){
+        if (!tag.getBoolean(SALTED_KEY).orElse(false)){
             tag.remove(SALTED_KEY);
             itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         }

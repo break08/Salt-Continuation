@@ -8,7 +8,6 @@
     "BlockBehaviourMixin",
     "BlockMixin",
     "ItemEntityMixin",
-    "ItemModelMesherForgeMixin",
     "LayeredCauldronBlockMixin",
     "PointedDripstoneBlockMixin",
     "WaterCauldronMixin"
