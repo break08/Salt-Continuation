@@ -3,13 +3,12 @@ package io.github.mortuusars.salt.data.provider;
 import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.client.LangKeys;
 import net.minecraft.data.DataGenerator;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 
 public class Sounds extends SoundDefinitionsProvider {
-    public Sounds(DataGenerator generator, ExistingFileHelper helper) {
-        super(generator.getPackOutput(), Salt.ID, helper);
+    public Sounds(DataGenerator generator) {
+        super(generator.getPackOutput(), Salt.ID);
     }
 
     @Override

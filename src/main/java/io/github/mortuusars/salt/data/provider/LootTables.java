@@ -1,8 +1,7 @@
 package io.github.mortuusars.salt.data.provider;
 
 import io.github.mortuusars.salt.Salt;
-import io.github.mortuusars.salt.removed.LolEnchantmentHelper;
-import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -56,7 +55,7 @@ public class LootTables extends VanillaBlockLoot {
                             .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))
                             .apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)))
                             .when(MatchTool.toolMatches(ItemPredicate.Builder.item()
-                                    .of(ItemTags.CLUSTER_MAX_HARVESTABLES)))
+                                    .of(this.registries.lookupOrThrow(Registries.ITEM), ItemTags.CLUSTER_MAX_HARVESTABLES)))
                             .otherwise(this.applyExplosionDecay(block, LootItem.lootTableItem(Salt.Items.RAW_ROCK_SALT.get())
                                     .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))))));
         }
@@ -64,7 +63,7 @@ public class LootTables extends VanillaBlockLoot {
         @Override
         protected @NotNull Iterable<Block> getKnownBlocks() {
             return BuiltInRegistries.BLOCK.entrySet().stream()
-                    .filter(e -> e.getKey().location().getNamespace().equals(Salt.ID))
+                    .filter(e -> e.getKey().identifier().getNamespace().equals(Salt.ID))
                     .map(Map.Entry::getValue)
                     .collect(Collectors.toList());
         }

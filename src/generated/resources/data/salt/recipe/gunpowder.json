@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:salts"
-    },
-    {
-      "tag": "c:salts"
-    },
-    {
-      "tag": "minecraft:coals"
-    }
+    "#c:salts",
+    "#c:salts",
+    "#minecraft:coals"
   ],
   "result": {
     "count": 2,

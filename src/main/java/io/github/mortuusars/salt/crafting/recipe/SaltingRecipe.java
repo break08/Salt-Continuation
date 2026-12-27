@@ -1,7 +1,6 @@
 package io.github.mortuusars.salt.crafting.recipe;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.mortuusars.salt.Salt;
@@ -9,17 +8,21 @@ import io.github.mortuusars.salt.Salting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
+
+import java.util.List;
 
 public class SaltingRecipe extends CustomRecipe {
     private final String group;
-    private final NonNullList<Ingredient> ingredients;
+    private final List<Ingredient> ingredients;
 
-    public SaltingRecipe(String group, NonNullList<Ingredient> ingredients) {
+    public SaltingRecipe(String group, List<Ingredient> ingredients) {
         super(CraftingBookCategory.MISC);
         this.group = group;
         this.ingredients = ingredients;
@@ -71,60 +74,32 @@ public class SaltingRecipe extends CustomRecipe {
         return ItemStack.EMPTY;
     }
 
-    @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width >= 2 || height >= 2;
-    }
 
     @Override
-    public @NotNull RecipeSerializer<?> getSerializer() {
+    public @NonNull RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return Salt.RecipeSerializers.SALTING.get();
     }
+    private PlacementInfo placementInfo;
 
     @Override
-    public @NotNull NonNullList<Ingredient> getIngredients() {
-        return ingredients;
-    }
-
-    public Ingredient getFoodIngredient() {
-        return Ingredient.of(Salt.ItemTags.CAN_BE_SALTED);
+    public @NotNull PlacementInfo placementInfo() {
+        if (this.placementInfo == null) {
+            this.placementInfo = PlacementInfo.create(this.ingredients);
+        }
+        return this.placementInfo;
     }
 
     public static class Serializer implements RecipeSerializer<SaltingRecipe> {
 
         public static final MapCodec<SaltingRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 Codec.STRING.optionalFieldOf("group", "").forGetter(r -> r.group),
-                Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").flatXmap(list -> {
-                    Ingredient[] arr = list.stream()
-                            .filter(i -> !i.isEmpty())
-                            .toArray(Ingredient[]::new);
-                    if (arr.length == 0) {
-                        return DataResult.error(() -> "No ingredients for salting recipe");
-                    } else if (arr.length > 3 * 3) {
-                        return DataResult.error(() -> "Too many ingredients for salting recipe. The maximum is 9");
-                    }
-                    return DataResult.success(NonNullList.of(Ingredient.EMPTY, arr));
-                }, DataResult::success).forGetter(r -> r.ingredients)
+                Ingredient.CODEC.listOf(1, 9).fieldOf("ingredients").forGetter(r -> r.ingredients)
         ).apply(inst, SaltingRecipe::new));
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, SaltingRecipe> STREAM_CODEC =
-                StreamCodec.of(Serializer::toNetwork, Serializer::fromNetwork);
-
-        private static SaltingRecipe fromNetwork(RegistryFriendlyByteBuf buf) {
-            String group = buf.readUtf();
-            int count = buf.readVarInt();
-            NonNullList<Ingredient> ingredients = NonNullList.withSize(count, Ingredient.EMPTY);
-            ingredients.replaceAll(i -> Ingredient.CONTENTS_STREAM_CODEC.decode(buf));
-            return new SaltingRecipe(group, ingredients);
-        }
-
-        private static void toNetwork(RegistryFriendlyByteBuf buf, SaltingRecipe recipe) {
-            buf.writeUtf(recipe.group);
-            buf.writeVarInt(recipe.ingredients.size());
-            for (Ingredient ingredient : recipe.ingredients) {
-                Ingredient.CONTENTS_STREAM_CODEC.encode(buf, ingredient);
-            }
-        }
+        public static final StreamCodec<RegistryFriendlyByteBuf, SaltingRecipe> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, r -> r.group,
+                Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.ingredients,
+                SaltingRecipe::new);
 
         @Override
         public @NotNull MapCodec<SaltingRecipe> codec() {

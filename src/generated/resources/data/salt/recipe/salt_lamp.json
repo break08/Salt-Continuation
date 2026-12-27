@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "item": "salt:raw_rock_salt_block"
-    },
-    "T": {
-      "tag": "c:torches"
-    },
-    "W": {
-      "tag": "minecraft:wooden_slabs"
-    }
+    "S": "salt:raw_rock_salt_block",
+    "T": "#c:torches",
+    "W": "#minecraft:wooden_slabs"
   },
   "pattern": [
     " S ",

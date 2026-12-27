@@ -12,12 +12,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ThrownTrident;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
@@ -25,7 +23,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -33,12 +31,13 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.extensions.IBlockExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
-@SuppressWarnings("deprecation")
-public class SaltClusterBlock extends Block implements ISaltBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+public class SaltClusterBlock extends Block implements ISaltBlock, IBlockExtension {
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     protected final VoxelShape northAabb;
     protected final VoxelShape southAabb;
@@ -49,7 +48,7 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
 
     public SaltClusterBlock(int size, int offset, Properties properties) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.UP));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP));
         this.upAabb = Block.box(offset, 0.0D, offset, (16 - offset), size, (16 - offset));
         this.downAabb = Block.box(offset, (16 - size), offset, (16 - offset), 16.0D, (16 - offset));
         this.northAabb = Block.box(offset, offset, (16 - size), (16 - offset), (16 - offset), 16.0D);
@@ -59,7 +58,8 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     }
 
     @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+    public boolean onDestroyedByPlayer(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player,
+                                       @NonNull ItemStack toolStack, boolean willHarvest, @NonNull FluidState fluid) {
         if (player instanceof ServerPlayer serverPlayer && level instanceof ServerLevel serverLevel
                 && !player.isCreative()
                 && Configuration.SALT_CLUSTER_GROWING_ENABLED.get()
@@ -69,26 +69,25 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
             Salt.Advancements.HARVEST_SALT_CRYSTAL.get().trigger(serverPlayer);
         }
 
-        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        return super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);
     }
 
     @Override
-    public void onProjectileHit(Level level, @NotNull BlockState blockState, BlockHitResult blockHitResult, @NotNull Projectile projectile) {
+    public void onProjectileHit(@NonNull Level level, @NotNull BlockState blockState, BlockHitResult blockHitResult, @NotNull Projectile projectile) {
         BlockPos blockpos = blockHitResult.getBlockPos();
-        if (!level.isClientSide && projectile.mayInteract(level, blockpos) && projectile instanceof ThrownTrident
+        if (level instanceof ServerLevel sLevel && projectile.mayInteract(sLevel, blockpos) && projectile instanceof ThrownTrident
                 && projectile.getDeltaMovement().length() > 0.6D) {
             level.destroyBlock(blockpos, true);
         }
     }
 
     @Override
-    public void onRemove(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull BlockState newState, boolean isMoving) {
-        if (!level.isClientSide && !newState.getFluidState().is(Fluids.EMPTY)) {
-            level.playSound(null, pos, Salt.Sounds.SALT_DISSOLVE.get(), SoundSource.BLOCKS, 0.8f,
-                    level.getRandom().nextFloat() * 0.2f + 0.9f);
-        }
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level,
+                                               BlockPos pos, boolean movedByPiston) {
+        level.playSound(null, pos, Salt.Sounds.SALT_DISSOLVE.get(), SoundSource.BLOCKS, 0.8f,
+                level.getRandom().nextFloat() * 0.2f + 0.9f);
 
-        super.onRemove(state, level, pos, newState, isMoving);
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
     }
 
     @Override
@@ -99,7 +98,6 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     @Override
     public void randomTick(BlockState state, @NotNull ServerLevel level, BlockPos pos, @NotNull RandomSource random) {
         // Cluster does not call ISaltBlock#onSaltRandomTick because functionality differs a little
-
         BlockPos basePos = pos.relative(state.getValue(FACING).getOpposite());
         if (Melting.tryMeltFromBlock(basePos, level))
             return; // Base block is melted - which means cluster cannot is destroyed too.
@@ -142,10 +140,12 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     }
 
     @Override
-    public @NotNull BlockState updateShape(BlockState state, @NotNull Direction direction, @NotNull BlockState neighborState, @NotNull LevelAccessor pLevel, @NotNull BlockPos pCurrentPos, @NotNull BlockPos pNeighborPos) {
-        return direction == state.getValue(FACING).getOpposite() && !state.canSurvive(pLevel, pCurrentPos) ?
+    public @NotNull BlockState updateShape(BlockState state, @NonNull LevelReader level, @NonNull ScheduledTickAccess ticks,
+                                           @NonNull BlockPos pos, @NonNull Direction direction, @NonNull BlockPos neighborPos,
+                                           @NonNull BlockState neighborState, @NonNull RandomSource random) {
+        return direction == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos) ?
                 Blocks.AIR.defaultBlockState() :
-                super.updateShape(state, direction, neighborState, pLevel, pCurrentPos, pNeighborPos);
+                super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
     }
 
     @Nullable

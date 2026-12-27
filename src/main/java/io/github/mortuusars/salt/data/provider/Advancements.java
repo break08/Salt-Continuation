@@ -1,25 +1,21 @@
 package io.github.mortuusars.salt.data.provider;
 
+import com.mojang.logging.annotations.MethodsReturnNonnullByDefault;
 import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.advancement.HarvestSaltCrystalTrigger;
 import io.github.mortuusars.salt.advancement.SaltEvaporationTrigger;
 import io.github.mortuusars.salt.advancement.SaltedFoodConsumedTrigger;
 import io.github.mortuusars.salt.client.LangKeys;
-import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.critereon.ContextAwarePredicate;
-import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.advancements.AdvancementSubProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
@@ -32,23 +28,21 @@ import java.util.function.Consumer;
 @MethodsReturnNonnullByDefault
 public class Advancements extends AdvancementProvider
 {
-    public Advancements(DataGenerator dataGenerator, CompletableFuture<HolderLookup.Provider> provider, ExistingFileHelper existingFileHelper) {
-        super(dataGenerator.getPackOutput(), provider, List.of(new SaltAdvancements(existingFileHelper)));
+    public Advancements(DataGenerator dataGenerator, CompletableFuture<HolderLookup.Provider> provider) {
+        super(dataGenerator.getPackOutput(), provider, List.of(new SaltAdvancements()));
     }
 
     @SuppressWarnings("unused")
     public static class SaltAdvancements implements AdvancementSubProvider
     {
-        private final ExistingFileHelper existingFileHelper;
 
-        public SaltAdvancements(ExistingFileHelper existingFileHelper) {
-            this.existingFileHelper = existingFileHelper;
+        public SaltAdvancements() {
         }
 
         @Override
         public void generate(HolderLookup.Provider var1, Consumer<AdvancementHolder> var2) {
             Advancement taste_explosion = Advancement.Builder.advancement()
-                    .parent(ResourceLocation.parse("minecraft:husbandry/root"))
+                    .parent(Identifier.parse("minecraft:husbandry/root"))
                     .display(new ItemStack(Salt.Items.SALT.get()),
                             Salt.translate(LangKeys.ADVANCEMENT_TASTE_EXPLOSION_TITLE),
                             Salt.translate(LangKeys.ADVANCEMENT_TASTE_EXPLOSION_DESCRIPTION),
@@ -56,7 +50,7 @@ public class Advancements extends AdvancementProvider
                     .addCriterion("eat_salted_food",
                             Salt.Advancements.SALTED_FOOD_CONSUMED.get()
                                     .createCriterion(new SaltedFoodConsumedTrigger.TriggerInstance(Optional.empty())))
-                    .save(var2, Salt.resource("adventure/taste_explosion"), existingFileHelper).value();
+                    .save(var2, Salt.resource("adventure/taste_explosion")).value();
 
             Advancement boil_off = Advancement.Builder.advancement()
                     .parent(Salt.resource("adventure/taste_explosion"))
@@ -66,7 +60,7 @@ public class Advancements extends AdvancementProvider
                             null,  AdvancementType.TASK, true, true, false)
                     .addCriterion("evaporate_water_to_form_salt", Salt.Advancements.SALT_EVAPORATED.get()
                             .createCriterion(new SaltEvaporationTrigger.TriggerInstance(Optional.empty())))
-                    .save(var2, Salt.resource("adventure/boil_off"), existingFileHelper).value();
+                    .save(var2, Salt.resource("adventure/boil_off")).value();
 
             Advancement crystal_garden = Advancement.Builder.advancement()
                     .parent(Salt.resource("adventure/taste_explosion"))
@@ -76,7 +70,7 @@ public class Advancements extends AdvancementProvider
                             null,  AdvancementType.TASK, true, true, false)
                     .addCriterion("harvest_salt_crystal", Salt.Advancements.HARVEST_SALT_CRYSTAL.get()
                             .createCriterion(new HarvestSaltCrystalTrigger.TriggerInstance(Optional.empty())))
-                    .save(var2, Salt.resource("adventure/crystal_garden"), existingFileHelper).value();
+                    .save(var2, Salt.resource("adventure/crystal_garden")).value();
         }
     }
 }

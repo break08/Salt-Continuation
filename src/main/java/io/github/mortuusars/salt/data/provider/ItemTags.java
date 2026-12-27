@@ -3,21 +3,18 @@ package io.github.mortuusars.salt.data.provider;
 import io.github.mortuusars.salt.Salt;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
 
 public class ItemTags extends ItemTagsProvider {
-    public ItemTags(DataGenerator generator, CompletableFuture<HolderLookup.Provider> pLookupProvider, BlockTagsProvider blockTagsProvider, @Nullable ExistingFileHelper existingFileHelper) {
-        super(generator.getPackOutput(), pLookupProvider, blockTagsProvider.contentsGetter(), Salt.ID, existingFileHelper);
+    public ItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> pLookupProvider) {
+        super(output, pLookupProvider, Salt.ID);
     }
 
     @Override
@@ -28,11 +25,11 @@ public class ItemTags extends ItemTagsProvider {
         tag(Salt.ItemTags.FORGE_SALTS)
                 .add(Salt.Items.SALT.get());
 
-        tag(TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.parse("c:salt")))
+        tag(TagKey.create(BuiltInRegistries.ITEM.key(), Identifier.parse("c:salt")))
                 .add(Salt.Items.SALT.get());
-        tag(TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.parse("c:dusts")))
+        tag(TagKey.create(BuiltInRegistries.ITEM.key(), Identifier.parse("c:dusts")))
                 .add(Salt.Items.SALT.get());
-        tag(TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.parse("c:dusts/salt")))
+        tag(TagKey.create(BuiltInRegistries.ITEM.key(), Identifier.parse("c:dusts/salt")))
                 .add(Salt.Items.SALT.get());
     }
 }

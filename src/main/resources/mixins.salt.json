@@ -10,6 +10,7 @@
     "ItemEntityMixin",
     "LayeredCauldronBlockMixin",
     "PointedDripstoneBlockMixin",
+    "SaltEatingParticle",
     "WaterCauldronMixin"
   ],
   "plugin": "io.github.mortuusars.salt.MixinPlugin",

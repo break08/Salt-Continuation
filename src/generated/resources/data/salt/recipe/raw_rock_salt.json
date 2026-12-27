@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "salt:raw_rock_salt_block"
-    }
+    "salt:raw_rock_salt_block"
   ],
   "result": {
     "count": 9,

@@ -35,6 +35,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.*;
@@ -121,6 +122,13 @@ public class Salt
         return Identifier.fromNamespaceAndPath(ID, path);
     }
 
+    public static ResourceKey<Recipe<?>> resourceRecipeKey(String path) {
+        return ResourceKey.create(
+                Registries.RECIPE,
+                resource(path)
+        );
+    }
+
     public static void registerDispenserBehaviors() {
         DispenserBlock.registerBehavior(Items.SALT.get(), Melting.SALT_DISPENSER_BEHAVIOR);
     }
@@ -128,91 +136,91 @@ public class Salt
     public static class Blocks {
         private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Salt.ID);
 
-        public static final DeferredBlock<ColoredFallingBlock> SALT_BLOCK = BLOCKS.register("salt_block",
-                () -> new SaltSandBlock(new ColorRGBA(0xe7d5cf), BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SAND)
+        public static final DeferredBlock<ColoredFallingBlock> SALT_BLOCK = BLOCKS.registerBlock("salt_block",
+                props -> new SaltSandBlock(new ColorRGBA(0xe7d5cf), props),
+                () -> BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SAND)
                         .mapColor(MapColor.COLOR_LIGHT_GRAY)
-                        .randomTicks()));
+                        .randomTicks());
 
-        public static final DeferredBlock<SaltBlock> ROCK_SALT_ORE = BLOCKS.register("rock_salt_ore",
-                () -> new SaltBlock(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), BlockBehaviour.Properties.of()
+        public static final DeferredBlock<SaltBlock> ROCK_SALT_ORE = BLOCKS.registerBlock("rock_salt_ore",
+                props -> new SaltBlock(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), props),
+                () -> BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_LIGHT_GRAY)
                         .randomTicks()
                         .strength(2.5F)
                         .requiresCorrectToolForDrops()
-                        .sound(Salt.Sounds.Types.SALT)));
-        public static final DeferredBlock<SaltBlock> DEEPSLATE_ROCK_SALT_ORE = BLOCKS.register("deepslate_rock_salt_ore",
-                () -> new SaltBlock(net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE.get())
-                        .mapColor(MapColor.COLOR_GRAY)));
+                        .sound(Salt.Sounds.Types.SALT));
 
-        public static final DeferredBlock<SaltBlock> RAW_ROCK_SALT_BLOCK = BLOCKS.register("raw_rock_salt_block",
-                () -> new SaltBlock(BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE.get())
-                        .sound(Sounds.Types.SALT_CLUSTER)));
+        public static final DeferredBlock<SaltBlock> DEEPSLATE_ROCK_SALT_ORE = BLOCKS.registerBlock("deepslate_rock_salt_ore",
+                props -> new SaltBlock(net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState(), props),
+                () -> BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE.get())
+                        .mapColor(MapColor.COLOR_GRAY));
 
-        public static final DeferredBlock<SaltClusterBlock> SALT_CLUSTER = BLOCKS.register("salt_cluster",
-                () -> new SaltClusterBlock(7, 3, BlockBehaviour.Properties.of()
+        public static final DeferredBlock<SaltBlock> RAW_ROCK_SALT_BLOCK = BLOCKS.registerBlock("raw_rock_salt_block",
+                SaltBlock::new,
+                () -> BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE.get())
+                        .sound(Sounds.Types.SALT_CLUSTER));
+
+        public static final DeferredBlock<SaltClusterBlock> SALT_CLUSTER = BLOCKS.registerBlock("salt_cluster",
+                props -> new SaltClusterBlock(7, 3, props),
+                () -> BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_LIGHT_GRAY)
                         .noOcclusion()
                         .randomTicks()
                         .strength(1.5F)
                         .sound(Salt.Sounds.Types.SALT_CLUSTER)
                         .lightLevel(state -> 3)
-                        .dynamicShape()));
+                        .dynamicShape());
 
-        public static final DeferredBlock<SaltClusterBlock> LARGE_SALT_BUD = BLOCKS.register("large_salt_bud",
-                () -> new SaltClusterBlock(5, 3, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
+        public static final DeferredBlock<SaltClusterBlock> LARGE_SALT_BUD = BLOCKS.registerBlock("large_salt_bud",
+                props -> new SaltClusterBlock(5, 3, props),
+                () -> BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
                         .lightLevel(state -> 2)
-                        .sound(Sounds.Types.LARGE_SALT_BUD)));
+                        .sound(Sounds.Types.LARGE_SALT_BUD));
 
-        public static final DeferredBlock<SaltClusterBlock> MEDIUM_SALT_BUD = BLOCKS.register("medium_salt_bud",
-                () -> new SaltClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
+        public static final DeferredBlock<SaltClusterBlock> MEDIUM_SALT_BUD = BLOCKS.registerBlock("medium_salt_bud",
+                props -> new SaltClusterBlock(4, 3, props),
+                () -> BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
                         .lightLevel(state -> 2)
-                        .sound(Sounds.Types.MEDIUM_SALT_BUD)));
+                        .sound(Sounds.Types.MEDIUM_SALT_BUD));
 
-        public static final DeferredBlock<SaltClusterBlock> SMALL_SALT_BUD = BLOCKS.register("small_salt_bud",
-                () -> new SaltClusterBlock(3, 4, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
+        public static final DeferredBlock<SaltClusterBlock> SMALL_SALT_BUD = BLOCKS.registerBlock("small_salt_bud",
+                props -> new SaltClusterBlock(3, 4, props),
+                () -> BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER.get())
                         .lightLevel(state -> 1)
-                        .sound(Sounds.Types.SMALL_SALT_BUD)));
+                        .sound(Sounds.Types.SMALL_SALT_BUD));
 
-        public static final DeferredBlock<SaltCauldronBlock> SALT_CAULDRON = BLOCKS.register("salt_cauldron",
-                () -> new SaltCauldronBlock(Biome.Precipitation.RAIN, CauldronInteraction.EMPTY, BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.CAULDRON)));
+        public static final DeferredBlock<SaltCauldronBlock> SALT_CAULDRON = BLOCKS.registerBlock("salt_cauldron",
+                props -> new SaltCauldronBlock(Biome.Precipitation.RAIN, CauldronInteraction.EMPTY, props),
+                () -> BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.CAULDRON));
 
-        public static final DeferredBlock<SaltBlock> SALT_LAMP = BLOCKS.register("salt_lamp",
-                () -> new SaltBlock(net.minecraft.world.level.block.Blocks.SPRUCE_SLAB.defaultBlockState(),
-                        BlockBehaviour.Properties.of()
-                                .mapColor(MapColor.COLOR_ORANGE)
-                                .sound(Salt.Sounds.Types.SALT)
-                                .randomTicks()
-                                .strength(2f)
-                                .lightLevel(blockState -> 15)));
+        public static final DeferredBlock<SaltBlock> SALT_LAMP = BLOCKS.registerBlock("salt_lamp",
+                props -> new SaltBlock(net.minecraft.world.level.block.Blocks.SPRUCE_SLAB.defaultBlockState(), props),
+                () -> BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.COLOR_ORANGE)
+                        .sound(Salt.Sounds.Types.SALT)
+                        .randomTicks()
+                        .strength(2f)
+                        .lightLevel(blockState -> 15));
     }
 
     public static class Items {
         private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Salt.ID);
-        public static final DeferredItem<Item> SALT = ITEMS.register("salt",
-                () -> new SaltItem(new Item.Properties()));
-        public static final DeferredItem<Item> RAW_ROCK_SALT = ITEMS.register("raw_rock_salt",
-                () -> new Item(new Item.Properties()));
 
-        public static final DeferredItem<BlockItem> SALT_BLOCK = ITEMS.register("salt_block",
-                () -> new BlockItem(Salt.Blocks.SALT_BLOCK.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> ROCK_SALT_ORE = ITEMS.register("rock_salt_ore",
-                () -> new BlockItem(Salt.Blocks.ROCK_SALT_ORE.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> DEEPSLATE_ROCK_SALT_ORE = ITEMS.register("deepslate_rock_salt_ore",
-                () -> new BlockItem(Blocks.DEEPSLATE_ROCK_SALT_ORE.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> RAW_ROCK_SALT_BLOCK = ITEMS.register("raw_rock_salt_block",
-                () -> new BlockItem(Salt.Blocks.RAW_ROCK_SALT_BLOCK.get(), new Item.Properties()));
+        public static final DeferredItem<Item> SALT = ITEMS.registerItem("salt", SaltItem::new);
+        public static final DeferredItem<Item> RAW_ROCK_SALT = ITEMS.registerSimpleItem("raw_rock_salt");
 
-        public static final DeferredItem<BlockItem> SALT_CLUSTER = ITEMS.register("salt_cluster",
-                () -> new BlockItem(Salt.Blocks.SALT_CLUSTER.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> LARGE_SALT_BUD = ITEMS.register("large_salt_bud",
-                () -> new BlockItem(Salt.Blocks.LARGE_SALT_BUD.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> MEDIUM_SALT_BUD = ITEMS.register("medium_salt_bud",
-                () -> new BlockItem(Salt.Blocks.MEDIUM_SALT_BUD.get(), new Item.Properties()));
-        public static final DeferredItem<BlockItem> SMALL_SALT_BUD = ITEMS.register("small_salt_bud",
-                () -> new BlockItem(Salt.Blocks.SMALL_SALT_BUD.get(), new Item.Properties()));
+        public static final DeferredItem<BlockItem> SALT_BLOCK = ITEMS.registerSimpleBlockItem(Blocks.SALT_BLOCK);
+        public static final DeferredItem<BlockItem> ROCK_SALT_ORE = ITEMS.registerSimpleBlockItem(Blocks.ROCK_SALT_ORE);
+        public static final DeferredItem<BlockItem> DEEPSLATE_ROCK_SALT_ORE = ITEMS.registerSimpleBlockItem(Blocks.DEEPSLATE_ROCK_SALT_ORE);
+        public static final DeferredItem<BlockItem> RAW_ROCK_SALT_BLOCK = ITEMS.registerSimpleBlockItem(Blocks.RAW_ROCK_SALT_BLOCK);
 
-        public static final DeferredItem<BlockItem> SALT_LAMP = ITEMS.register("salt_lamp",
-                () -> new BlockItem(Blocks.SALT_LAMP.get(), new Item.Properties()));
+        public static final DeferredItem<BlockItem> SALT_CLUSTER = ITEMS.registerSimpleBlockItem(Blocks.SALT_CLUSTER);
+        public static final DeferredItem<BlockItem> LARGE_SALT_BUD = ITEMS.registerSimpleBlockItem(Blocks.LARGE_SALT_BUD);
+        public static final DeferredItem<BlockItem> MEDIUM_SALT_BUD = ITEMS.registerSimpleBlockItem(Blocks.MEDIUM_SALT_BUD);
+        public static final DeferredItem<BlockItem> SMALL_SALT_BUD = ITEMS.registerSimpleBlockItem(Blocks.SMALL_SALT_BUD);
+
+        public static final DeferredItem<BlockItem> SALT_LAMP = ITEMS.registerSimpleBlockItem(Blocks.SALT_LAMP);
     }
 
     public static class Advancements {

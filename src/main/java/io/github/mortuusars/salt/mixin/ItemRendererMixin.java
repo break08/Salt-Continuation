@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ItemModelResolver.class)
 public class ItemRendererMixin {
     @Unique
-    private static final Identifier SALT_OVERLAY = Salt.resource("item/salted_overlay");
+    private static final Identifier SALT_OVERLAY = Salt.resource("salted_overlay");
 
     @Inject(method = "appendItemLayers", at = @At("TAIL"))
     private void salt$addOverlay(ItemStackRenderState renderState, ItemStack stack, ItemDisplayContext displayContext, Level level, ItemOwner owner, int seed, CallbackInfo ci) {

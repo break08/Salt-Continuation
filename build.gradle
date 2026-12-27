@@ -102,11 +102,12 @@ neoForge {
 
             jvmArgument '-XX:+AllowEnhancedClassRedefinition'
             jvmArgument '-XX:+IgnoreUnrecognizedVMOptions'
-
+        }
+        data {
             clientData()
             programArguments.addAll '--mod', project.mod_id, '--all',
-                    '--output', file('src/generated/resources/').getAbsolutePath(),
-                    '--existing', file('src/main/resources/').getAbsolutePath()
+                    '--output', file('src/generated/resources/').absolutePath,
+                    '--existing', file('src/main/resources/').absolutePath
         }
 
         server {
