@@ -24,6 +24,8 @@ public abstract class SaltEatingParticle{
         vec31 = vec31.yRot(-entity.getYRot() * ((float)Math.PI / 180F));
         vec31 = vec31.add(entity.getX(), entity.getEyeY(), entity.getZ());
         if (!Salting.isSalted(stack)) return;
-        entity.level().addParticle(Salt.ParticleTypes.EATING_SALT.get(), vec31.x, vec31.y, vec31.z, vec3.x, vec3.y + 0.05, vec3.z);
+        for (int i = 0; i < 8; ++i) {
+            entity.level().addParticle(Salt.ParticleTypes.EATING_SALT.get(), vec31.x, vec31.y, vec31.z, vec3.x, vec3.y + 0.05, vec3.z);
+        }
     }
 }

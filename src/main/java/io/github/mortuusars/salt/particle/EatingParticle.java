@@ -14,7 +14,7 @@ public class EatingParticle extends TextureSheetParticle {
     public EatingParticle(ClientLevel level, double x, double y, double z, SpriteSet spriteSet) {
         super(level, x, y, z);
         this.spriteSet = spriteSet;
-        this.gravity = 0; // Our particle floats in midair now, because why not.
+        this.gravity = 1.5F; // Our particle floats in midair now, because why not.
 
         // We set the initial sprite here since ticking is not guaranteed to set the sprite
         // before the render method is called.
