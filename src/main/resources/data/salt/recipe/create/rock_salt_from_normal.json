@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "salt:rock_salt_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "salt:raw_rock_salt"
+    }
+  ]
+}

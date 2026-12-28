@@ -4,17 +4,21 @@ import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.Salting;
 import io.github.mortuusars.salt.client.LangKeys;
 import io.github.mortuusars.salt.integration.AppleSkinHandler;
+import io.github.mortuusars.salt.particle.SaltParticleProvider;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -22,6 +26,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import java.util.List;
 
 @EventBusSubscriber(modid = Salt.ID, bus = EventBusSubscriber.Bus.MOD)
+@OnlyIn(Dist.CLIENT)
 public class ClientEvents {
 
     public static void creativeTabEvent(BuildCreativeModeTabContentsEvent event) {
@@ -79,5 +84,10 @@ public class ClientEvents {
                     .withStyle(SALTED_EXPANDED_PART_STYLE))
                     : base;
         }
+    }
+
+    @SubscribeEvent
+    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(Salt.ParticleTypes.EATING_SALT.get(), SaltParticleProvider::new);
     }
 }

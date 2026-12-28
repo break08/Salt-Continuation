@@ -21,6 +21,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -87,6 +89,7 @@ public class Salt
         WorldGenFeatures.FEATURES.register(modEventBus);
 
         Advancements.TRIGGERS.register(modEventBus);
+        ParticleTypes.PARTICLE_TYPES.register(modEventBus);
         modEventBus.addListener(CommonEvents::onCommonSetup);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
@@ -355,6 +358,16 @@ public class Salt
 
         public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SaltingRecipe>> SALTING = RECIPE_SERIALIZERS.register("salting",
                 SaltingRecipe.Serializer::new);
+    }
+
+    public static class ParticleTypes{
+        public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
+                DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, ID);
+
+        public static final DeferredHolder<ParticleType<?>, SimpleParticleType> EATING_SALT = PARTICLE_TYPES.register(
+                "eating_salt",
+                () -> new SimpleParticleType(false)
+        );
     }
 
     public static class WorldGenFeatures {
