@@ -4,6 +4,7 @@ import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.Salting;
 import io.github.mortuusars.salt.client.LangKeys;
 import io.github.mortuusars.salt.integration.AppleSkinHandler;
+import io.github.mortuusars.salt.particle.SaltParticleProvider;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -11,6 +12,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -80,5 +82,10 @@ public class ClientEvents {
                     .withStyle(SALTED_EXPANDED_PART_STYLE))
                     : base;
         }
+    }
+
+    @SubscribeEvent
+    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(Salt.ParticleTypes.EATING_SALT.get(), SaltParticleProvider::new);
     }
 }

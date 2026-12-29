@@ -18,6 +18,8 @@ import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.cauldron.CauldronInteraction;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.network.chat.Component;
@@ -75,6 +77,7 @@ public class Salt
         EntityTypes.ENTITY_TYPES.register(modEventBus);
         RecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         WorldGenFeatures.FEATURES.register(modEventBus);
+        ParticleTypes.PARTICLE_TYPES.register(modEventBus);
 
         modEventBus.addListener(CommonEvents::onCommonSetup);
 
@@ -302,6 +305,16 @@ public class Salt
                 Salt.resource("meltables"));
         public static final TagKey<Block> SALT_CLUSTER_REPLACEABLES = net.minecraft.tags.BlockTags.create(
                 Salt.resource("salt_cluster_replaceables"));
+    }
+
+    public static class ParticleTypes{
+        public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
+                DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
+
+        public static final RegistryObject<SimpleParticleType> EATING_SALT = PARTICLE_TYPES.register(
+                "eating_salt",
+                () -> new SimpleParticleType(false)
+        );
     }
 
     public static class BiomeTags {

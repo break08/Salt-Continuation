@@ -8,9 +8,11 @@
     "BlockBehaviourMixin",
     "BlockMixin",
     "FoodDataMixin",
+    "ItemEntityMixin",
     "ItemModelMesherForgeMixin",
     "LayeredCauldronBlockMixin",
     "PointedDripstoneBlockMixin",
+    "SaltEatingParticle",
     "WaterCauldronMixin",
     "thirst_was_taken.PlayerMixin"
   ],

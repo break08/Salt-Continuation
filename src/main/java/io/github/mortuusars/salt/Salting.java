@@ -2,12 +2,9 @@ package io.github.mortuusars.salt;
 
 import io.github.mortuusars.salt.configuration.Configuration;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -16,7 +13,7 @@ public class Salting {
 
     public record FoodValue(int nutrition, float saturationModifier) {
         @Override
-        public String toString() {
+        public @NotNull String toString() {
             return "{Nutrition:" + nutrition + ",Saturation:" + saturationModifier + "}";
         }
     }
@@ -24,6 +21,11 @@ public class Salting {
     private static final String SALTED_KEY = "Salted";
 
     public static boolean isSalted(ItemStack itemStack) {
+        CompoundTag tag = itemStack.getOrCreateTag();
+        if (!tag.getBoolean(SALTED_KEY)){
+            tag.remove(SALTED_KEY);
+            itemStack.setTag(tag);
+        }
         return itemStack.hasTag() && Objects.requireNonNull(itemStack.getTag()).contains(SALTED_KEY);
     }
 
@@ -33,6 +35,12 @@ public class Salting {
     public static ItemStack setSalted(ItemStack itemStack) {
         CompoundTag tag = itemStack.getOrCreateTag();
         tag.putBoolean(SALTED_KEY, true);
+        return itemStack;
+    }
+
+    public static ItemStack unSalted(ItemStack itemStack) {
+        CompoundTag tag = itemStack.getOrCreateTag();
+        tag.remove(SALTED_KEY);
         return itemStack;
     }
 
