@@ -323,7 +323,6 @@ public class Salt
     public static class ItemTags {
         public static final TagKey<Item> CAN_BE_SALTED = net.minecraft.tags.ItemTags.create(
                 Salt.resource("can_be_salted"));
-
         public static final TagKey<Item> FORGE_SALTS = net.minecraft.tags.ItemTags.create(
                 ResourceLocation.fromNamespaceAndPath("c", "salts"));
         public static final TagKey<Item> FORGE_TORCHES = net.minecraft.tags.ItemTags.create(

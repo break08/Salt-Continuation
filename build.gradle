@@ -176,13 +176,13 @@ dependencies {
     // JEI: compile against the API, run with the full jar (localRuntime = not published as a dependency)
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // AppleSkin: API at compile time, full mod at dev runtime
     compileOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}:api"
-    localRuntime "squeek.appleskin:appleskin-neoforge:${appleskin_version}"
+    compileOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}"
 
-    implementation "maven.modrinth:iUheEnjm:YqPoqXIx"
+    compileOnly "maven.modrinth:iUheEnjm:YqPoqXIx"
 
     // Locally sourced extra mods for runtime (i.e. testing) - thanks AE2 for this idea
     // Put jars into ./extra-mods-1.21.1/ named like  modname-version.jar
@@ -200,11 +200,11 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
     // Create
-    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
-    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
-    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
-    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+    compileOnly("com.tterrag.registrate:Registrate:${registrate_version}")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
