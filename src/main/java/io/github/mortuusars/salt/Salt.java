@@ -17,11 +17,13 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteraction;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -58,8 +60,14 @@ public class Salt implements ModInitializer
 {
     public static final String ID = "salt";
 
+    public static final SimpleParticleType EATING_PARTICLE = FabricParticleTypes.simple();
+
     @Override
     public void onInitialize() {
+
+        // Register our custom particle type in the mod initializer.
+        Registry.register(BuiltInRegistries.PARTICLE_TYPE, ResourceLocation.fromNamespaceAndPath(ID, "eating_salt"), EATING_PARTICLE);
+
         Configuration.init();
         Configuration.onConfigLoad();
         Configuration.onConfigReload();

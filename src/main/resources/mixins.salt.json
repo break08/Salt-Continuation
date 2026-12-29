@@ -10,6 +10,7 @@
     "ItemModelMesherForgeMixin",
     "LayeredCauldronBlockMixin",
     "PointedDripstoneBlockMixin",
+    "SaltEatingParticle",
     "WaterCauldronMixin",
     "WhyDidYouNotWorkLol"
   ],
