@@ -3,6 +3,7 @@ package io.github.mortuusars.salt.mixin;
 import com.mojang.logging.LogUtils;
 import io.github.mortuusars.salt.Evaporation;
 import io.github.mortuusars.salt.Salt;
+import io.github.mortuusars.salt.compat.create.CreateCompat;
 import io.github.mortuusars.salt.configuration.Configuration;
 import io.github.mortuusars.salt.helper.CallStackHelper;
 import io.github.mortuusars.salt.helper.Heater;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fml.ModList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,7 +36,10 @@ public abstract class WaterCauldronMixin extends Block {
      */
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-        if (Configuration.EVAPORATION_ENABLED.get() && state.is(Blocks.CAULDRON) && Heater.isHeatSource(level.getBlockState(pos.below()))) {
+        if (Configuration.EVAPORATION_ENABLED.get() && state.is(Blocks.CAULDRON) && (Heater.isHeatSource(level.getBlockState(pos.below())) ||
+                (ModList.get().isLoaded("create")
+                        && CreateCompat.isBlazeBurnerActive(pos, level)
+                ))) {
             BlockPos stalactitePos = PointedDripstoneBlock.findStalactiteTipAboveCauldron(level, pos);
             if (stalactitePos == null)
                 return;

@@ -1,0 +1,13 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "salt:rock_salt_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "salt:raw_rock_salt"
+    }
+  ]
+}
