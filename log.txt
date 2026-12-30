@@ -1,0 +1,467 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/7.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+MixinGradle did not locate the diffplug APT plugin, skipping eclipse task configuration
+Java: 17.0.19, JVM: 17.0.19+10 (Eclipse Adoptium), Arch: amd64
+
+> Task :clean
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+
+> Task :compileJava
+Note: SpongePowered MIXIN Annotation Processor Version=0.8.5 (MixinGradle Version=0.7.38)
+Note: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\BlockBehaviourMixin.java:20: error: Mixin has no targets
+@Mixin(BlockBehaviour.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\BlockMixin.java:19: error: Mixin has no targets
+@Mixin(Block.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\FoodDataMixin.java:17: error: Mixin has no targets
+@Mixin(FoodData.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\ItemEntityMixin.java:17: error: Mixin has no targets
+@Mixin(ItemEntity.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\ItemModelMesherForgeMixin.java:10: error: Mixin has no targets
+@Mixin(ForgeItemModelShaper.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\ItemRendererMixin.java:24: error: Mixin has no targets
+@Mixin(ItemRenderer.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\LayeredCauldronBlockMixin.java:21: error: Mixin has no targets
+@Mixin(LayeredCauldronBlock.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\PointedDripstoneBlockMixin.java:29: error: Mixin has no targets
+@Mixin(PointedDripstoneBlock.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\SaltEatingParticle.java:13: error: Mixin has no targets
+@Mixin(LivingEntity.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\thirst_was_taken\PlayerMixin.java:16: error: Mixin has no targets
+@Mixin(LivingEntity.class)
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\mixin\WaterCauldronMixin.java:26: error: Mixin has no targets
+@Mixin(AbstractCauldronBlock.class)
+^
+Note: Writing refmap to D:\Project\Salt-Continuation\build\tmp\compileJava\compileJava-refmap.json
+Note: Writing refmap to D:\Project\Salt-Continuation\build\tmp\compileJava\compileJava-refmap.json
+Note: Writing searge composite mappings to D:\Project\Salt-Continuation\build\tmp\compileJava\compileJava-mappings.tsrg
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:6: error: package net.minecraft.resources does not exist
+import net.minecraft.resources.ResourceLocation;
+                              ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:7: error: package net.minecraft.server.level does not exist
+import net.minecraft.server.level.ServerPlayer;
+                                 ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:10: error: cannot find symbol
+public class HarvestSaltCrystalTrigger extends SimpleCriterionTrigger<HarvestSaltCrystalTrigger.TriggerInstance> {
+                                               ^
+  symbol: class SimpleCriterionTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:27: error: cannot find symbol
+    public static class TriggerInstance extends AbstractCriterionTriggerInstance {
+                                                ^
+  symbol:   class AbstractCriterionTriggerInstance
+  location: class HarvestSaltCrystalTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:11: error: cannot find symbol
+    private static final ResourceLocation ID = Salt.resource("harvest_salt_crystal");
+                         ^
+  symbol:   class ResourceLocation
+  location: class HarvestSaltCrystalTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:14: error: cannot find symbol
+    public @NotNull ResourceLocation getId() {
+                    ^
+  symbol:   class ResourceLocation
+  location: class HarvestSaltCrystalTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:19: error: cannot find symbol
+    protected HarvestSaltCrystalTrigger.@NotNull TriggerInstance createInstance(@NotNull JsonObject json, ContextAwarePredicate predicate, @NotNull DeserializationContext conditionsParser) {
+                                                                                                          ^
+  symbol:   class ContextAwarePredicate
+  location: class HarvestSaltCrystalTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:19: error: cannot find symbol
+    protected HarvestSaltCrystalTrigger.@NotNull TriggerInstance createInstance(@NotNull JsonObject json, ContextAwarePredicate predicate, @NotNull DeserializationContext conditionsParser) {
+                                                                                                                                                    ^
+  symbol:   class DeserializationContext
+  location: class HarvestSaltCrystalTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:23: error: cannot find symbol
+    public void trigger(ServerPlayer player) {
+                        ^
+  symbol:   class ServerPlayer
+  location: class HarvestSaltCrystalTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:28: error: cannot find symbol
+        public TriggerInstance(ContextAwarePredicate predicate) {
+                               ^
+  symbol:   class ContextAwarePredicate
+  location: class TriggerInstance
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\HarvestSaltCrystalTrigger.java:5: error: package net.minecraft.advancements.critereon does not exist
+import net.minecraft.advancements.critereon.*;
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:7: error: package net.minecraft.server.level does not exist
+import net.minecraft.server.level.ServerPlayer;
+                                 ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:10: error: cannot find symbol
+public class SaltedFoodConsumedTrigger extends SimpleCriterionTrigger<SaltedFoodConsumedTrigger.TriggerInstance> {
+                                               ^
+  symbol: class SimpleCriterionTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:27: error: cannot find symbol
+    public static class TriggerInstance extends AbstractCriterionTriggerInstance {
+                                                ^
+  symbol:   class AbstractCriterionTriggerInstance
+  location: class SaltedFoodConsumedTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:11: error: cannot find symbol
+    private static final ResourceLocation ID = Salt.resource("salted_food_consumed");
+                         ^
+  symbol:   class ResourceLocation
+  location: class SaltedFoodConsumedTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:14: error: cannot find symbol
+    public @NotNull ResourceLocation getId() {
+                    ^
+  symbol:   class ResourceLocation
+  location: class SaltedFoodConsumedTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:19: error: cannot find symbol
+    protected SaltedFoodConsumedTrigger.@NotNull TriggerInstance createInstance(@NotNull JsonObject json, ContextAwarePredicate predicate, @NotNull DeserializationContext conditionsParser) {
+                                                                                                          ^
+  symbol:   class ContextAwarePredicate
+  location: class SaltedFoodConsumedTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:19: error: cannot find symbol
+    protected SaltedFoodConsumedTrigger.@NotNull TriggerInstance createInstance(@NotNull JsonObject json, ContextAwarePredicate predicate, @NotNull DeserializationContext conditionsParser) {
+                                                                                                                                                    ^
+  symbol:   class DeserializationContext
+  location: class SaltedFoodConsumedTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:23: error: cannot find symbol
+    public void trigger(ServerPlayer player) {
+                        ^
+  symbol:   class ServerPlayer
+  location: class SaltedFoodConsumedTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:28: error: cannot find symbol
+        public TriggerInstance(ContextAwarePredicate predicate) {
+                               ^
+  symbol:   class ContextAwarePredicate
+  location: class TriggerInstance
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltedFoodConsumedTrigger.java:5: error: package net.minecraft.advancements.critereon does not exist
+import net.minecraft.advancements.critereon.*;
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:7: error: package net.minecraft.server.level does not exist
+import net.minecraft.server.level.ServerPlayer;
+                                 ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:10: error: cannot find symbol
+public class SaltEvaporationTrigger extends SimpleCriterionTrigger<SaltEvaporationTrigger.TriggerInstance> {
+                                            ^
+  symbol: class SimpleCriterionTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:27: error: cannot find symbol
+    public static class TriggerInstance extends AbstractCriterionTriggerInstance {
+                                                ^
+  symbol:   class AbstractCriterionTriggerInstance
+  location: class SaltEvaporationTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:11: error: cannot find symbol
+    private static final ResourceLocation ID = Salt.resource("salt_evaporated");
+                         ^
+  symbol:   class ResourceLocation
+  location: class SaltEvaporationTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:14: error: cannot find symbol
+    public @NotNull ResourceLocation getId() {
+                    ^
+  symbol:   class ResourceLocation
+  location: class SaltEvaporationTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:19: error: cannot find symbol
+    protected SaltEvaporationTrigger.@NotNull TriggerInstance createInstance(@NotNull JsonObject json, ContextAwarePredicate predicate, @NotNull DeserializationContext conditionsParser) {
+                                                                                                       ^
+  symbol:   class ContextAwarePredicate
+  location: class SaltEvaporationTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:19: error: cannot find symbol
+    protected SaltEvaporationTrigger.@NotNull TriggerInstance createInstance(@NotNull JsonObject json, ContextAwarePredicate predicate, @NotNull DeserializationContext conditionsParser) {
+                                                                                                                                                 ^
+  symbol:   class DeserializationContext
+  location: class SaltEvaporationTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:23: error: cannot find symbol
+    public void trigger(ServerPlayer player) {
+                        ^
+  symbol:   class ServerPlayer
+  location: class SaltEvaporationTrigger
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:28: error: cannot find symbol
+        public TriggerInstance(ContextAwarePredicate predicate) {
+                               ^
+  symbol:   class ContextAwarePredicate
+  location: class TriggerInstance
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\advancement\SaltEvaporationTrigger.java:5: error: package net.minecraft.advancements.critereon does not exist
+import net.minecraft.advancements.critereon.*;
+^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:7: error: package net.minecraft.core does not exist
+import net.minecraft.core.BlockPos;
+                         ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:8: error: package net.minecraft.core does not exist
+import net.minecraft.core.Direction;
+                         ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:9: error: package net.minecraft.core.particles does not exist
+import net.minecraft.core.particles.BlockParticleOption;
+                                   ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:10: error: package net.minecraft.core.particles does not exist
+import net.minecraft.core.particles.ParticleTypes;
+                                   ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:11: error: package net.minecraft.server.level does not exist
+import net.minecraft.server.level.ServerLevel;
+                                 ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:12: error: package net.minecraft.sounds does not exist
+import net.minecraft.sounds.SoundSource;
+                           ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:13: error: package net.minecraft.util does not exist
+import net.minecraft.util.RandomSource;
+                         ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:14: error: package net.minecraft.world.level does not exist
+import net.minecraft.world.level.Level;
+                                ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:15: error: package net.minecraft.world.level.block does not exist
+import net.minecraft.world.level.block.PointedDripstoneBlock;
+                                      ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:16: error: package net.minecraft.world.level.block.state does not exist
+import net.minecraft.world.level.block.state.BlockState;
+                                            ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:17: error: package net.minecraft.world.level.material does not exist
+import net.minecraft.world.level.material.Fluid;
+                                         ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:18: error: package net.minecraft.world.level.material does not exist
+import net.minecraft.world.level.material.Fluids;
+                                         ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:19: error: package net.minecraft.world.phys.shapes does not exist
+import net.minecraft.world.phys.shapes.VoxelShape;
+                                      ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:30: error: cannot find symbol
+    @NotNull BlockState getDissolvedState(BlockState state, ServerLevel level, BlockPos pos, Fluid fluid);
+                                          ^
+  symbol:   class BlockState
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:30: error: cannot find symbol
+    @NotNull BlockState getDissolvedState(BlockState state, ServerLevel level, BlockPos pos, Fluid fluid);
+                                                            ^
+  symbol:   class ServerLevel
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:30: error: cannot find symbol
+    @NotNull BlockState getDissolvedState(BlockState state, ServerLevel level, BlockPos pos, Fluid fluid);
+                                                                               ^
+  symbol:   class BlockPos
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:30: error: cannot find symbol
+    @NotNull BlockState getDissolvedState(BlockState state, ServerLevel level, BlockPos pos, Fluid fluid);
+                                                                                             ^
+  symbol:   class Fluid
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:30: error: cannot find symbol
+    @NotNull BlockState getDissolvedState(BlockState state, ServerLevel level, BlockPos pos, Fluid fluid);
+             ^
+  symbol:   class BlockState
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:37: error: cannot find symbol
+    default boolean onSaltRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+                                     ^
+  symbol:   class BlockState
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:37: error: cannot find symbol
+    default boolean onSaltRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+                                                       ^
+  symbol:   class ServerLevel
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:37: error: cannot find symbol
+    default boolean onSaltRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+                                                                          ^
+  symbol:   class BlockPos
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:37: error: cannot find symbol
+    default boolean onSaltRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+                                                                                        ^
+  symbol:   class RandomSource
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:59: error: cannot find symbol
+    default void onSaltAnimateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+                                   ^
+  symbol:   class BlockState
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:59: error: cannot find symbol
+    default void onSaltAnimateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+                                                     ^
+  symbol:   class Level
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:59: error: cannot find symbol
+    default void onSaltAnimateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+                                                                  ^
+  symbol:   class BlockPos
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:59: error: cannot find symbol
+    default void onSaltAnimateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+                                                                                ^
+  symbol:   class RandomSource
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:79: error: cannot find symbol
+    static void maybeGrowCluster(BlockState baseState, BlockPos basePos, ServerLevel level) {
+                                 ^
+  symbol:   class BlockState
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:79: error: cannot find symbol
+    static void maybeGrowCluster(BlockState baseState, BlockPos basePos, ServerLevel level) {
+                                                       ^
+  symbol:   class BlockPos
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:79: error: cannot find symbol
+    static void maybeGrowCluster(BlockState baseState, BlockPos basePos, ServerLevel level) {
+                                                                         ^
+  symbol:   class ServerLevel
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:95: error: cannot find symbol
+    static Fluid getFluidDrippingOn(ServerLevel level, BlockPos pos) {
+                                    ^
+  symbol:   class ServerLevel
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:95: error: cannot find symbol
+    static Fluid getFluidDrippingOn(ServerLevel level, BlockPos pos) {
+                                                       ^
+  symbol:   class BlockPos
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:95: error: cannot find symbol
+    static Fluid getFluidDrippingOn(ServerLevel level, BlockPos pos) {
+           ^
+  symbol:   class Fluid
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:100: error: cannot find symbol
+    static boolean canGrowCluster(BlockPos clusterPos, ServerLevel level) {
+                                  ^
+  symbol:   class BlockPos
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:100: error: cannot find symbol
+    static boolean canGrowCluster(BlockPos clusterPos, ServerLevel level) {
+                                                       ^
+  symbol:   class ServerLevel
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:108: error: cannot find symbol
+    static void growCluster(BlockState state, BlockPos basePos, ServerLevel level) {
+                            ^
+  symbol:   class BlockState
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:108: error: cannot find symbol
+    static void growCluster(BlockState state, BlockPos basePos, ServerLevel level) {
+                                              ^
+  symbol:   class BlockPos
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\ISaltBlock.java:108: error: cannot find symbol
+    static void growCluster(BlockState state, BlockPos basePos, ServerLevel level) {
+                                                                ^
+  symbol:   class ServerLevel
+  location: interface ISaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:4: error: package net.minecraft.server.level does not exist
+import net.minecraft.server.level.ServerLevel;
+                                 ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:5: error: package net.minecraft.util does not exist
+import net.minecraft.util.RandomSource;
+                         ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:6: error: package net.minecraft.world.level does not exist
+import net.minecraft.world.level.Level;
+                                ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:7: error: package net.minecraft.world.level.block does not exist
+import net.minecraft.world.level.block.Block;
+                                      ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:8: error: package net.minecraft.world.level.block does not exist
+import net.minecraft.world.level.block.Blocks;
+                                      ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:10: error: package net.minecraft.world.level.material does not exist
+import net.minecraft.world.level.material.Fluid;
+                                         ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:11: error: package net.minecraft.world.level.material does not exist
+import net.minecraft.world.level.material.Fluids;
+                                         ^
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:15: error: cannot find symbol
+public class SaltBlock extends Block implements ISaltBlock {
+                               ^
+  symbol: class Block
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:16: error: cannot find symbol
+    private final BlockState dissolvedState;
+                  ^
+  symbol:   class BlockState
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:18: error: cannot find symbol
+    public SaltBlock(BlockState dissolvedState, Properties properties) {
+                     ^
+  symbol:   class BlockState
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:18: error: cannot find symbol
+    public SaltBlock(BlockState dissolvedState, Properties properties) {
+                                                ^
+  symbol:   class Properties
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:23: error: cannot find symbol
+    public SaltBlock(Properties properties) {
+                     ^
+  symbol:   class Properties
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:29: error: cannot find symbol
+    public @NotNull BlockState getDissolvedState(BlockState originalState, ServerLevel level, BlockPos pos, Fluid fluid) {
+                                                 ^
+  symbol:   class BlockState
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:29: error: cannot find symbol
+    public @NotNull BlockState getDissolvedState(BlockState originalState, ServerLevel level, BlockPos pos, Fluid fluid) {
+                                                                           ^
+  symbol:   class ServerLevel
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:29: error: cannot find symbol
+    public @NotNull BlockState getDissolvedState(BlockState originalState, ServerLevel level, BlockPos pos, Fluid fluid) {
+                                                                                              ^
+  symbol:   class BlockPos
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:29: error: cannot find symbol
+    public @NotNull BlockState getDissolvedState(BlockState originalState, ServerLevel level, BlockPos pos, Fluid fluid) {
+                                                                                                            ^
+  symbol:   class Fluid
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:29: error: cannot find symbol
+    public @NotNull BlockState getDissolvedState(BlockState originalState, ServerLevel level, BlockPos pos, Fluid fluid) {
+                    ^
+  symbol:   class BlockState
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:34: error: cannot find symbol
+    public void animateTick(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+                                     ^
+  symbol:   class BlockState
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:34: error: cannot find symbol
+    public void animateTick(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+                                                                ^
+  symbol:   class Level
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:34: error: cannot find symbol
+    public void animateTick(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+                                                                                      ^
+  symbol:   class BlockPos
+  location: class SaltBlock
+D:\Project\Salt-Continuation\src\main\java\io\github\mortuusars\salt\block\SaltBlock.java:34: error: cannot find symbol
+    public void animateTick(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+                                                                                                             ^
+  symbol:   class RandomSource
+  location: class SaltBlock
+Note: Writing refmap to D:\Project\Salt-Continuation\build\tmp\compileJava\compileJava-refmap.json
+Note: Writing refmap to D:\Project\Salt-Continuation\build\tmp\compileJava\compileJava-refmap.json
+Note: Writing searge composite mappings to D:\Project\Salt-Continuation\build\tmp\compileJava\compileJava-mappings.tsrg
+100 errors
+only showing the first 100 errors, of 1031 total; use -Xmaxerrs if you would like to see more
+
+> Task :compileJava FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 8.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+See https://docs.gradle.org/7.5.1/userguide/command_line_interface.html#sec:command_line_warnings
+
+BUILD FAILED in 33s
+5 actionable tasks: 5 executed
