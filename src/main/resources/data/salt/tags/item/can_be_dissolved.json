@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:salt",
+    "#c:salts",
+    "salt:salt_cluster",
+    "salt:large_salt_bud",
+    "salt:medium_salt_bud",
+    "salt:small_salt_bud",
+    "salt:salt_lamp",
+    "salt:raw_rock_salt",
+    "salt:salt_block",
+    "salt:raw_rock_salt_block"
+  ]
+}

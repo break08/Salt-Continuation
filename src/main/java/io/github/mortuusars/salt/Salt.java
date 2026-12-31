@@ -19,6 +19,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -82,6 +84,8 @@ public class Salt
         EntityTypes.ENTITY_TYPES.register(modEventBus);
         RecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         WorldGenFeatures.FEATURES.register(modEventBus);
+
+        ParticleTypes.PARTICLE_TYPES.register(modEventBus);
 
         Advancements.TRIGGERS.register(modEventBus);
         modEventBus.addListener(CommonEvents::onCommonSetup);
@@ -323,6 +327,9 @@ public class Salt
                 Identifier.fromNamespaceAndPath("c", "salts"));
         public static final TagKey<Item> FORGE_TORCHES = net.minecraft.tags.ItemTags.create(
                 Identifier.parse("c:torches"));
+
+        public static final TagKey<Item> DISSOLVABLE_SALT_ITEMS = net.minecraft.tags.ItemTags.create(
+                Salt.resource("can_be_dissolved"));
     }
 
     public static class BlockTags {
@@ -345,6 +352,16 @@ public class Salt
     public static class EntityTypes {
         private static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
                 DeferredRegister.create(Registries.ENTITY_TYPE, Salt.ID);
+    }
+
+    public static class ParticleTypes{
+        public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
+                DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, ID);
+
+        public static final Supplier<SimpleParticleType> EATING_SALT = PARTICLE_TYPES.register(
+                "eating_salt",
+                () -> new SimpleParticleType(false)
+        );
     }
 
     public static class RecipeSerializers {
