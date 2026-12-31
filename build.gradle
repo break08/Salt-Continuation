@@ -38,6 +38,17 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                url "https://cursemaven.com"
+            }
+        }
+        filter {
+            includeGroup "curse.maven"
+        }
+    }
 }
 
 dependencies {
@@ -64,6 +75,9 @@ dependencies {
     // Prevent fck game from crashing
     implementation "com.electronwill.night-config:core:3.8.0"
     implementation "com.electronwill.night-config:toml:3.8.0"
+
+    // Create
+    modImplementation "curse.maven:create-fly-1346281:7658527"
 }
 
 processResources {

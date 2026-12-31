@@ -1,8 +1,10 @@
 package io.github.mortuusars.salt.mixin;
 
 import io.github.mortuusars.salt.Evaporation;
+import io.github.mortuusars.salt.compat.create_fly.CreateCompat;
 import io.github.mortuusars.salt.configuration.Configuration;
 import io.github.mortuusars.salt.helper.Heater;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -22,7 +24,10 @@ public class BlockBehaviourMixin {
         if (Configuration.EVAPORATION_ENABLED.get() && state.is(Blocks.WATER_CAULDRON)) {
 
             if (state.getValue(LayeredCauldronBlock.LEVEL) > 0
-                    && Heater.isHeatSource(serverLevel.getBlockState(pos.below()))
+                    && (Heater.isHeatSource(serverLevel.getBlockState(pos.below())) ||
+                    (FabricLoader.getInstance().isModLoaded("create")
+                            && CreateCompat.isBlazeBurnerActive(pos, serverLevel)
+                    ))
                     && random.nextDouble() < Configuration.EVAPORATION_CHANCE.get()) {
                 Evaporation.evaporateWaterAndFormSalt(state, serverLevel, pos, random);
             }

@@ -1,8 +1,10 @@
 package io.github.mortuusars.salt.block;
 
 import io.github.mortuusars.salt.Salt;
+import io.github.mortuusars.salt.compat.create_fly.CreateCompat;
 import io.github.mortuusars.salt.helper.Heater;
 import io.github.mortuusars.salt.removed.LolEnchantmentHelper;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.Registries;
@@ -107,7 +109,10 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
     @Override
     public void entityInside(@NonNull BlockState state, Level level, BlockPos pos, @NonNull Entity entity,
                              @NonNull InsideBlockEffectApplier applier, boolean isPrecise) {
-        if (Heater.isHeatSource(level.getBlockState(pos.below()))) {
+        if ((Heater.isHeatSource(level.getBlockState(pos.below())) ||
+                (FabricLoader.getInstance().isModLoaded("create")
+                        && CreateCompat.isBlazeBurnerActive(pos, level)
+                ))) {
             if (!entity.fireImmune() && entity instanceof LivingEntity && LolEnchantmentHelper.hasFrostWalker((LivingEntity) entity)) {
                 entity.hurt(level.damageSources().onFire(), 1f);
             }
@@ -116,7 +121,10 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
 
     @Override
     public void handlePrecipitation(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Biome.@NotNull Precipitation precipitation) {
-        if (CauldronBlock.shouldHandlePrecipitation(level, precipitation) && Heater.isHeatSource(level.getBlockState(pos.below())) && this.fillPredicate == precipitation) {
+        if (CauldronBlock.shouldHandlePrecipitation(level, precipitation) && (Heater.isHeatSource(level.getBlockState(pos.below())) ||
+                (FabricLoader.getInstance().isModLoaded("create")
+                        && CreateCompat.isBlazeBurnerActive(pos, level)
+                )) && this.fillPredicate == precipitation) {
             if (precipitation == Biome.Precipitation.RAIN) {
                 level.setBlockAndUpdate(pos, Blocks.WATER_CAULDRON.defaultBlockState());
                 level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
@@ -139,7 +147,10 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
             level.levelEvent(LevelEvent.SOUND_DRIP_LAVA_INTO_CAULDRON, pos, 0);
             level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
         }
-        else if (Heater.isHeatSource(level.getBlockState(pos.below()))) {
+        else if ((Heater.isHeatSource(level.getBlockState(pos.below())) ||
+                (FabricLoader.getInstance().isModLoaded("create")
+                        && CreateCompat.isBlazeBurnerActive(pos, level)
+                ))) {
             // Fluid drop evaporates
             level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH,
                     SoundSource.BLOCKS, 0.5f, level.getRandom().nextFloat() * 0.2f + 0.9f);

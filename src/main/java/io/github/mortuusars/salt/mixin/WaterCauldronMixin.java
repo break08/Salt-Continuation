@@ -3,9 +3,11 @@ package io.github.mortuusars.salt.mixin;
 import com.mojang.logging.LogUtils;
 import io.github.mortuusars.salt.Evaporation;
 import io.github.mortuusars.salt.Salt;
+import io.github.mortuusars.salt.compat.create_fly.CreateCompat;
 import io.github.mortuusars.salt.configuration.Configuration;
 import io.github.mortuusars.salt.helper.CallStackHelper;
 import io.github.mortuusars.salt.helper.Heater;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -34,7 +36,10 @@ public abstract class WaterCauldronMixin extends Block {
      */
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-        if (Configuration.EVAPORATION_ENABLED.get() && state.is(Blocks.CAULDRON) && Heater.isHeatSource(level.getBlockState(pos.below()))) {
+        if (Configuration.EVAPORATION_ENABLED.get() && state.is(Blocks.CAULDRON) && (Heater.isHeatSource(level.getBlockState(pos.below())) ||
+                (FabricLoader.getInstance().isModLoaded("create")
+                        && CreateCompat.isBlazeBurnerActive(pos, level)
+                ))) {
             BlockPos stalactitePos = PointedDripstoneBlock.findStalactiteTipAboveCauldron(level, pos);
             if (stalactitePos == null)
                 return;

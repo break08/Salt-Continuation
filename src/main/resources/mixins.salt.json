@@ -7,7 +7,6 @@
     "BlockBehaviourMixin",
     "BlockMixin",
     "ItemEntityMixin",
-    "ItemModelMesherForgeMixin",
     "LayeredCauldronBlockMixin",
     "PointedDripstoneBlockMixin",
     "SaltEatingParticle",
