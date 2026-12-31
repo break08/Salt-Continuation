@@ -8,11 +8,7 @@
     }
   ],
   "type": "create:milling",
-  "ingredients": [
-    {
-      "item": "salt:raw_rock_salt"
-    }
-  ],
+  "ingredient": "salt:raw_rock_salt",
   "processing_time": 200,
   "results": [
     {

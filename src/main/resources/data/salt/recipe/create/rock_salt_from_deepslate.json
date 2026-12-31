@@ -8,11 +8,7 @@
     }
   ],
   "type": "create:crushing",
-  "ingredients": [
-    {
-      "item": "salt:deepslate_rock_salt_ore"
-    }
-  ],
+  "ingredients": "salt:deepslate_rock_salt_ore",
   "results": [
     {
       "id": "salt:raw_rock_salt"

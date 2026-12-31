@@ -8,11 +8,7 @@
     }
   ],
   "type": "create:crushing",
-  "ingredients": [
-    {
-      "item": "salt:raw_rock_salt_block"
-    }
-  ],
+  "ingredient": "salt:raw_rock_salt_block",
   "results": [
     {
       "count": 9,

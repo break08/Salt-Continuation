@@ -11,7 +11,7 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "type": "neoforge:single",
+      "type": "fluid_stack",
       "amount": 200,
       "fluid": "minecraft:water"
     }
