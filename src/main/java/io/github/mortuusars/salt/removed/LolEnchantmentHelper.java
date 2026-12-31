@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 
-
+@Deprecated(since = "1.6.0")
 public class LolEnchantmentHelper extends EnchantmentHelper {
     public static Holder<Enchantment> enchantmentHolder(Level level, ResourceKey<Enchantment> enchantments){
         return level.registryAccess()
