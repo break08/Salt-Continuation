@@ -1,8 +1,6 @@
 {
   "type": "salt:salting",
   "ingredients": [
-    {
-      "tag": "c:salts"
-    }
+      "#c:salts"
   ]
 }

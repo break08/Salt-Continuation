@@ -17,10 +17,7 @@ public class AppleSkinHandler implements AppleSkinApi {
 
             event.modifiedFoodComponent = new FoodProperties(event.modifiedFoodComponent.nutrition() + additionalFoodValue.nutrition(),
                     event.modifiedFoodComponent.saturation() + additionalFoodValue.saturationModifier(),
-                    true,
-                    event.modifiedFoodComponent.eatSeconds(),
-                    event.modifiedFoodComponent.usingConvertsTo(),
-                    event.modifiedFoodComponent.effects()
+                    true
             );
         });
     }

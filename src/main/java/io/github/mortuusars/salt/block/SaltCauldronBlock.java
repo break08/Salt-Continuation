@@ -6,22 +6,21 @@ import io.github.mortuusars.salt.removed.LolEnchantmentHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CauldronBlock;
@@ -39,7 +38,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -47,51 +46,43 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
     private final Biome.Precipitation fillPredicate;
 
     public SaltCauldronBlock(Biome.Precipitation precipitationType, CauldronInteraction.InteractionMap interactions, BlockBehaviour.Properties properties) {
-        super(precipitationType, interactions, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON));
+        super(precipitationType, interactions, properties);
         this.fillPredicate = precipitationType;
-    }
-
-    @Override
-    public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state) {
-        return new ItemStack(Items.CAULDRON);
     }
 
     @Override
     public void destroy(@NotNull LevelAccessor level, @NotNull BlockPos pos, @NotNull BlockState state) {
         super.destroy(level, pos, state);
         if (level instanceof ServerLevel serverLevel)
-            dropContents(serverLevel, state, pos, null);
+            dropContents(serverLevel, state, pos);
     }
 
     @Override
-    public @NotNull InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
-                                                     Player player, BlockHitResult hit) {
+    public @NotNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos,
+                                                     Player player, @NonNull BlockHitResult hit) {
         if (player.getMainHandItem().isEmpty()) {
             if (level instanceof ServerLevel serverLevel) {
-                dropContents(serverLevel, state, pos, player);
+                dropContents(serverLevel, state, pos);
                 serverLevel.setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
                 serverLevel.playSound(null, pos, Salt.Sounds.SALT_CAULDRON_REMOVE_SALT, SoundSource.BLOCKS, 0.8F, serverLevel.getRandom().nextFloat() * 0.2f + 0.9f);
                 if (player instanceof ServerPlayer serverPlayer && !serverPlayer.isCreative())
                     Salt.Advancements.SALT_EVAPORATED.trigger(serverPlayer);
             }
 
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS_SERVER;
         }
 
         return super.useWithoutItem(state, level, pos, player, hit);
     }
 
-    protected void dropContents(ServerLevel level, BlockState state, BlockPos pos, @Nullable  Player player) {
-        ResourceLocation lootTablePath = Salt.resource("cauldron_evaporation/salt_" + getFullnessString(state));
+    protected void dropContents(ServerLevel level, BlockState state, BlockPos pos) {
+        Identifier lootTablePath = Salt.resource("cauldron_evaporation/salt_" + getFullnessString(state));
         ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, lootTablePath);
         LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(key);
 
         LootParams lootParams = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                .withParameter(LootContextParams.BLOCK_STATE, state)
-                .withParameter(LootContextParams.TOOL, new ItemStack(Salt.Items.SALT))
-                .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
-                .create(LootContextParamSets.BLOCK);
+                .create(LootContextParamSets.EMPTY);
 
         List<ItemStack> randomItems = lootTable.getRandomItems(lootParams);
 
@@ -114,7 +105,8 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
     }
 
     @Override
-    public void entityInside(@NotNull BlockState state, Level level, BlockPos pos, @NotNull Entity entity) {
+    public void entityInside(@NonNull BlockState state, Level level, BlockPos pos, @NonNull Entity entity,
+                             @NonNull InsideBlockEffectApplier applier, boolean isPrecise) {
         if (Heater.isHeatSource(level.getBlockState(pos.below()))) {
             if (!entity.fireImmune() && entity instanceof LivingEntity && LolEnchantmentHelper.hasFrostWalker((LivingEntity) entity)) {
                 entity.hurt(level.damageSources().onFire(), 1f);

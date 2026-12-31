@@ -1,8 +1,8 @@
 package io.github.mortuusars.salt.configuration;
 
 import com.mojang.logging.LogUtils;
-import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
 import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.Salting;
 import net.neoforged.fml.config.ModConfig;
@@ -243,18 +243,18 @@ public class Configuration {
     }
 
     public static void init() {
-        NeoForgeConfigRegistry.INSTANCE.register("salt", ModConfig.Type.COMMON, COMMON);
-        NeoForgeConfigRegistry.INSTANCE.register("salt", ModConfig.Type.CLIENT, CLIENT);
+        ConfigRegistry.INSTANCE.register("salt", ModConfig.Type.COMMON, COMMON);
+        ConfigRegistry.INSTANCE.register("salt", ModConfig.Type.CLIENT, CLIENT);
     }
 
     public static void onConfigReload() {
-        NeoForgeModConfigEvents.reloading(Salt.ID).register(config -> {
+        ModConfigEvents.reloading(Salt.ID).register(config -> {
             updateIndividualFoodValues();
         });
     }
 
     public static void onConfigLoad() {
-        NeoForgeModConfigEvents.loading(Salt.ID).register(config -> {
+        ModConfigEvents.loading(Salt.ID).register(config -> {
             updateIndividualFoodValues();
         });
     }

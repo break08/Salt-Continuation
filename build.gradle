@@ -47,7 +47,7 @@ dependencies {
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}""
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
     // AppleSkin: API at compile time, full mod at dev runtime
     modCompileOnly ("squeek.appleskin:appleskin-fabric:${appleskin_version}"){

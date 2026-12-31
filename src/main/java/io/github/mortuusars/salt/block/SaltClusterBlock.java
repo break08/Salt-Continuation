@@ -12,12 +12,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ThrownTrident;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
@@ -25,7 +22,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
@@ -34,10 +31,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 @SuppressWarnings("deprecation")
 public class SaltClusterBlock extends Block implements ISaltBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     protected final VoxelShape northAabb;
     protected final VoxelShape southAabb;
@@ -72,22 +70,21 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     }
 
     @Override
-    public void onProjectileHit(Level level, @NotNull BlockState blockState, BlockHitResult blockHitResult, @NotNull Projectile projectile) {
+    public void onProjectileHit(@NonNull Level level, @NotNull BlockState blockState, BlockHitResult blockHitResult, @NotNull Projectile projectile) {
         BlockPos blockpos = blockHitResult.getBlockPos();
-        if (!level.isClientSide && projectile.mayInteract(level, blockpos) && projectile instanceof ThrownTrident
+        if (level instanceof ServerLevel serverLevel && projectile.mayInteract(serverLevel, blockpos) && projectile instanceof ThrownTrident
                 && projectile.getDeltaMovement().length() > 0.6D) {
             level.destroyBlock(blockpos, true);
         }
     }
 
     @Override
-    public void onRemove(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull BlockState newState, boolean isMoving) {
-        if (!level.isClientSide && !newState.getFluidState().is(Fluids.EMPTY)) {
-            level.playSound(null, pos, Salt.Sounds.SALT_DISSOLVE, SoundSource.BLOCKS, 0.8f,
-                    level.getRandom().nextFloat() * 0.2f + 0.9f);
-        }
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level,
+                                               BlockPos pos, boolean movedByPiston) {
+        level.playSound(null, pos, Salt.Sounds.SALT_DISSOLVE, SoundSource.BLOCKS, 0.8f,
+                level.getRandom().nextFloat() * 0.2f + 0.9f);
 
-        super.onRemove(state, level, pos, newState, isMoving);
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
     }
 
     @Override
@@ -141,11 +138,14 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     }
 
     @Override
-    public @NotNull BlockState updateShape(BlockState state, @NotNull Direction direction, @NotNull BlockState neighborState, @NotNull LevelAccessor pLevel, @NotNull BlockPos pCurrentPos, @NotNull BlockPos pNeighborPos) {
-        return direction == state.getValue(FACING).getOpposite() && !state.canSurvive(pLevel, pCurrentPos) ?
+    public @NotNull BlockState updateShape(BlockState state, @NonNull LevelReader level, @NonNull ScheduledTickAccess ticks,
+                                           @NonNull BlockPos pos, @NonNull Direction direction, @NonNull BlockPos neighborPos,
+                                           @NonNull BlockState neighborState, @NonNull RandomSource random) {
+        return direction == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos) ?
                 Blocks.AIR.defaultBlockState() :
-                super.updateShape(state, direction, neighborState, pLevel, pCurrentPos, pNeighborPos);
+                super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
     }
+
 
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext context) {

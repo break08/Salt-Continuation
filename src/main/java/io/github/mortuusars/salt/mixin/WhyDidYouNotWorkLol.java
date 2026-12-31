@@ -2,9 +2,6 @@ package io.github.mortuusars.salt.mixin;
 
 import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.Salting;
-import io.github.mortuusars.salt.compat.dehydration.DehydrationCompat;
-import io.github.mortuusars.salt.configuration.Configuration;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,10 +28,6 @@ public class WhyDidYouNotWorkLol {
 
             player.getFoodData().eat(additionalFoodValues.nutrition(),
                     additionalFoodValues.saturationModifier());
-
-            if (FabricLoader.getInstance().isModLoaded("dehydration") && Configuration.DEHYDRATED_WHEN_EATING_SALTED_STUFF.get()){
-                DehydrationCompat.dehydrating(player);
-            }
 
             if (player instanceof ServerPlayer serverPlayer && !serverPlayer.isCreative())
                 Salt.Advancements.SALTED_FOOD_CONSUMED.trigger(serverPlayer);

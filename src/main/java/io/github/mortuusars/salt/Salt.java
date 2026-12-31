@@ -29,11 +29,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ColorRGBA;
-import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -66,7 +65,7 @@ public class Salt implements ModInitializer
     public void onInitialize() {
 
         // Register our custom particle type in the mod initializer.
-        Registry.register(BuiltInRegistries.PARTICLE_TYPE, ResourceLocation.fromNamespaceAndPath(ID, "eating_salt"), EATING_PARTICLE);
+        Registry.register(BuiltInRegistries.PARTICLE_TYPE, Identifier.fromNamespaceAndPath(ID, "eating_salt"), EATING_PARTICLE);
 
         Configuration.init();
         Configuration.onConfigLoad();
@@ -156,7 +155,7 @@ public class Salt implements ModInitializer
 
         public static <T extends Block> T register(String name, T block, boolean shouldRegisterItem) {
             // Register the block and its item.
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("salt", name);
+            Identifier id = Identifier.fromNamespaceAndPath("salt", name);
 
             // Sometimes, you may not want to register an item for the block.
             // Eg: if it's a technical block like `minecraft:air` or `minecraft:end_gateway`
@@ -194,7 +193,7 @@ public class Salt implements ModInitializer
 
         public static Item register( String id, Item item) {
             // Create the identifier for the item.
-            ResourceLocation itemID = ResourceLocation.fromNamespaceAndPath("salt", id);
+            Identifier itemID = Identifier.fromNamespaceAndPath("salt", id);
 
             // Register the item.
             Item registeredItem = Registry.register(BuiltInRegistries.ITEM, itemID, item);
@@ -216,8 +215,8 @@ public class Salt implements ModInitializer
         return Component.translatable(key, args);
     }
 
-    public static ResourceLocation resource(String path) {
-        return ResourceLocation.fromNamespaceAndPath(ID, path);
+    public static Identifier resource(String path) {
+        return Identifier.fromNamespaceAndPath(ID, path);
     }
 
     public static void registerDispenserBehaviors() {
@@ -272,7 +271,7 @@ public class Salt implements ModInitializer
         public static final SoundEvent SMALL_SALT_BUD_FALL = registerBlockSound("small_salt_bud.fall");
 
         private static SoundEvent registerBlockSound(String id) {
-            ResourceLocation identifier = ResourceLocation.fromNamespaceAndPath("salt", id);
+            Identifier identifier = Identifier.fromNamespaceAndPath("salt", id);
             return Registry.register(BuiltInRegistries.SOUND_EVENT, identifier, SoundEvent.createVariableRangeEvent(identifier));
         }
 
@@ -323,11 +322,15 @@ public class Salt implements ModInitializer
         );
 
         public static final TagKey<Item> FORGE_SALTS = bind(
-                ResourceLocation.fromNamespaceAndPath("c", "salts"));
-        public static final TagKey<Item> FORGE_TORCHES = bind(
-                ResourceLocation.parse("c:torches"));
+                Identifier.fromNamespaceAndPath("c", "salts"));
 
-        private static TagKey<Item> bind(ResourceLocation rl) {
+        public static final TagKey<Item> FORGE_TORCHES = bind(
+                Identifier.parse("c:torches"));
+
+        public static final TagKey<Item> DISSOLVABLE_SALT_ITEMS = bind(
+                Salt.resource("can_be_dissolved"));
+
+        private static TagKey<Item> bind(Identifier rl) {
             return TagKey.create(Registries.ITEM, rl);
         }
     }
@@ -344,7 +347,7 @@ public class Salt implements ModInitializer
         public static final TagKey<Block> SALT_CLUSTER_REPLACEABLES = create(
                 Salt.resource("salt_cluster_replaceables"));
 
-        private static TagKey<Block> create(ResourceLocation string) {
+        private static TagKey<Block> create(Identifier string) {
             return TagKey.create(Registries.BLOCK, string);
         }
     }
@@ -365,7 +368,7 @@ public class Salt implements ModInitializer
          */
         public static final RecipeSerializer<SaltingRecipe> SALTING = Registry.register(
                 BuiltInRegistries.RECIPE_SERIALIZER,
-                ResourceLocation.fromNamespaceAndPath("salt", "salting"),
+                Identifier.fromNamespaceAndPath("salt", "salting"),
                 new SaltingRecipe.Serializer()
         );
 
@@ -375,7 +378,7 @@ public class Salt implements ModInitializer
     public static class WorldGenFeatures {
         public static final Feature<MineralDepositConfiguration> MINERAL_DEPOSIT = Registry.register(
                 BuiltInRegistries.FEATURE,
-                ResourceLocation.fromNamespaceAndPath(Salt.ID, "mineral_deposit"),
+                Identifier.fromNamespaceAndPath(Salt.ID, "mineral_deposit"),
                 new MineralDepositFeature(MineralDepositConfiguration.CODEC)
         );
 
@@ -422,21 +425,21 @@ public class Salt implements ModInitializer
         public static final ResourceKey<ConfiguredFeature<?, ?>> MINERAL_ROCK_SALT = registerKey("mineral_rock_salt");
 
         private static final Supplier<MineralDepositConfiguration.DepositBlockStateInfo> ROCK_SALT_STONE_BLOCKS = () -> MineralDepositConfiguration.blockStateInfo(
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                new WeightedStateProvider(net.minecraft.util.random.WeightedList.<BlockState>builder()
                         .add(Blocks.ROCK_SALT_ORE.defaultBlockState(), 8)
                         .add(Blocks.RAW_ROCK_SALT_BLOCK.defaultBlockState(), 1)
                         .build()),
                 new TagMatchTest(net.minecraft.tags.BlockTags.STONE_ORE_REPLACEABLES));
 
         private static final Supplier<MineralDepositConfiguration.DepositBlockStateInfo> ROCK_SALT_DEEPSLATE_BLOCKS = () -> MineralDepositConfiguration.blockStateInfo(
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                new WeightedStateProvider(net.minecraft.util.random.WeightedList.<BlockState>builder()
                         .add(Blocks.DEEPSLATE_ROCK_SALT_ORE.defaultBlockState(), 8)
                         .add(Blocks.RAW_ROCK_SALT_BLOCK.defaultBlockState(), 1)
                         .build()),
                 new TagMatchTest(net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES));
 
         private static final Supplier<MineralDepositConfiguration.DepositBlockStateInfo> ROCK_SALT_CLUSTERS = () -> MineralDepositConfiguration.blockStateInfo(
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                new WeightedStateProvider(net.minecraft.util.random.WeightedList.<BlockState>builder()
                         .add(Blocks.SALT_CLUSTER.defaultBlockState(), 16)
                         .add(Blocks.LARGE_SALT_BUD.defaultBlockState(), 2)
                         .add(Blocks.MEDIUM_SALT_BUD.defaultBlockState(), 1)

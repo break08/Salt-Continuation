@@ -22,7 +22,7 @@ public class ClientEvents {
 
     public static void registerModels() {
         // event.register(Salt.resourceModelStandalone("item/salted_overlay"));
-        ModelLoadingPlugin.register(ctx -> ctx.addModels(Salt.resource("item/salted_overlay")));
+        ModelLoadingPlugin.register(ctx -> ctx.addModel(Salt.resource("item/salted_overlay")));
     }
 
     public static void onItemTooltipEvent() {
