@@ -53,6 +53,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.List;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class Salt implements ModInitializer
@@ -89,82 +90,106 @@ public class Salt implements ModInitializer
 
     public static class Blocks {
         public static final ColoredFallingBlock SALT_BLOCK = register("salt_block",
-                new SaltSandBlock(new ColorRGBA(0xe7d5cf), BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SAND)
+                p -> new SaltSandBlock(new ColorRGBA(0xe7d5cf), p),
+                BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SAND)
                         .mapColor(MapColor.COLOR_LIGHT_GRAY)
-                        .randomTicks()),
-                true
-        );
+                        .randomTicks(),
+                true);
 
         public static final SaltBlock ROCK_SALT_ORE = register("rock_salt_ore",
-                new SaltBlock(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), BlockBehaviour.Properties.of()
+                p -> new SaltBlock(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), p),
+                BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_LIGHT_GRAY)
                         .randomTicks()
                         .strength(2.5F)
                         .requiresCorrectToolForDrops()
-                        .sound(Salt.Sounds.Types.SALT)),
-                true
-        );
-        public static final SaltBlock DEEPSLATE_ROCK_SALT_ORE = register("deepslate_rock_salt_ore",
-                new SaltBlock(net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE)
-                        .mapColor(MapColor.COLOR_GRAY)),
-                true
-        );
+                        .sound(Salt.Sounds.Types.SALT),
+                true);
 
-        public static final SaltBlock RAW_ROCK_SALT_BLOCK =register("raw_rock_salt_block",
-                new SaltBlock(BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE)
-                        .sound(Salt.Sounds.Types.SALT_CLUSTER)),
-                true
-        );
+        public static final SaltBlock DEEPSLATE_ROCK_SALT_ORE = register("deepslate_rock_salt_ore",
+                p -> new SaltBlock(net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState(), p),
+                BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE)
+                        .mapColor(MapColor.COLOR_GRAY),
+                true);
+
+        public static final SaltBlock RAW_ROCK_SALT_BLOCK = register("raw_rock_salt_block",
+                p -> new SaltBlock(p),
+                BlockBehaviour.Properties.ofFullCopy(ROCK_SALT_ORE)
+                        .sound(Salt.Sounds.Types.SALT_CLUSTER),
+                true);
 
         public static final SaltClusterBlock SALT_CLUSTER = register("salt_cluster",
-                new SaltClusterBlock(7, 3, BlockBehaviour.Properties.of()
+                p -> new SaltClusterBlock(7, 3, p),
+                BlockBehaviour.Properties.of()
                         .mapColor(MapColor.COLOR_LIGHT_GRAY)
                         .noOcclusion()
                         .randomTicks()
                         .strength(1.5F)
                         .sound(Salt.Sounds.Types.SALT_CLUSTER)
                         .lightLevel(state -> 3)
-                        .dynamicShape()),true);
+                        .dynamicShape(),
+                true);
 
         public static final SaltClusterBlock LARGE_SALT_BUD = register("large_salt_bud",
-                new SaltClusterBlock(5, 3, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER)
+                p -> new SaltClusterBlock(5, 3, p),
+                BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER)
                         .lightLevel(state -> 2)
-                        .sound(Salt.Sounds.Types.LARGE_SALT_BUD)),true);
+                        .sound(Salt.Sounds.Types.LARGE_SALT_BUD),
+                true);
 
         public static final SaltClusterBlock MEDIUM_SALT_BUD = register("medium_salt_bud",
-                new SaltClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER)
+                p -> new SaltClusterBlock(4, 3, p),
+                BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER)
                         .lightLevel(state -> 2)
-                        .sound(Salt.Sounds.Types.MEDIUM_SALT_BUD)),true);
+                        .sound(Salt.Sounds.Types.MEDIUM_SALT_BUD),
+                true);
 
         public static final SaltClusterBlock SMALL_SALT_BUD = register("small_salt_bud",
-                new SaltClusterBlock(3, 4, BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER)
+                p -> new SaltClusterBlock(3, 4, p),
+                BlockBehaviour.Properties.ofFullCopy(SALT_CLUSTER)
                         .lightLevel(state -> 1)
-                        .sound(Salt.Sounds.Types.SMALL_SALT_BUD)),true);
+                        .sound(Salt.Sounds.Types.SMALL_SALT_BUD),
+                true);
 
         public static final SaltCauldronBlock SALT_CAULDRON = register("salt_cauldron",
-                new SaltCauldronBlock(Biome.Precipitation.RAIN, CauldronInteraction.EMPTY, BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.CAULDRON)),true);
+                p -> new SaltCauldronBlock(Biome.Precipitation.RAIN, CauldronInteraction.EMPTY, p),
+                BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.CAULDRON),
+                true);
 
         public static final SaltBlock SALT_LAMP = register("salt_lamp",
-                new SaltBlock(net.minecraft.world.level.block.Blocks.SPRUCE_SLAB.defaultBlockState(),
-                        BlockBehaviour.Properties.of()
-                                .mapColor(MapColor.COLOR_ORANGE)
-                                .sound(Salt.Sounds.Types.SALT)
-                                .randomTicks()
-                                .strength(2f)
-                                .lightLevel(blockState -> 15)),true);
+                p -> new SaltBlock(net.minecraft.world.level.block.Blocks.SPRUCE_SLAB.defaultBlockState(), p),
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.COLOR_ORANGE)
+                        .sound(Salt.Sounds.Types.SALT)
+                        .randomTicks()
+                        .strength(2f)
+                        .lightLevel(state -> 15),
+                true);
 
-        public static <T extends Block> T register(String name, T block, boolean shouldRegisterItem) {
-            // Register the block and its item.
-            Identifier id = Identifier.fromNamespaceAndPath("salt", name);
+        private static <T extends Block> T register(String name,
+                                                    Function<BlockBehaviour.Properties, T> factory,
+                                                    BlockBehaviour.Properties properties,
+                                                    boolean shouldRegisterItem) {
+            ResourceKey<Block> blockKey = keyOfBlock(name);
+            T block = factory.apply(properties.setId(blockKey));
+            Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
 
-            // Sometimes, you may not want to register an item for the block.
-            // Eg: if it's a technical block like `minecraft:air` or `minecraft:end_gateway`
             if (shouldRegisterItem) {
-                BlockItem blockItem = new BlockItem(block, new Item.Properties());
-                Registry.register(BuiltInRegistries.ITEM, id, blockItem);
+                ResourceKey<Item> itemKey = keyOfItem(name);
+                BlockItem blockItem = new BlockItem(block,
+                        new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+                Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
             }
 
-            return Registry.register(BuiltInRegistries.BLOCK, id, block);
+            return block;
+        }
+
+        private static ResourceKey<Block> keyOfBlock(String name) {
+            return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ID, name));
+        }
+
+        private static ResourceKey<Item> keyOfItem(String name) {
+            return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ID, name));
         }
 
         public static void init(){
@@ -186,20 +211,22 @@ public class Salt implements ModInitializer
     }
 
     public static class Items {
-        public static final Item SALT = register("salt",
-                new SaltItem(new Item.Properties()));
-        public static final Item RAW_ROCK_SALT = register("raw_rock_salt",
-                new Item(new Item.Properties()));
+        public static final Item SALT = register("salt", SaltItem::new,
+                new Item.Properties());
+        public static final Item RAW_ROCK_SALT = register("raw_rock_salt", Item::new,
+                new Item.Properties());
 
-        public static Item register( String id, Item item) {
-            // Create the identifier for the item.
-            Identifier itemID = Identifier.fromNamespaceAndPath("salt", id);
+        public static <T extends Item> T register(String name, Function<Item.Properties, T> itemFactory, Item.Properties settings) {
+            // Create the item key.
+            ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ID, name));
+
+            // Create the item instance.
+            T item = itemFactory.apply(settings.setId(itemKey));
 
             // Register the item.
-            Item registeredItem = Registry.register(BuiltInRegistries.ITEM, itemID, item);
+            Registry.register(BuiltInRegistries.ITEM, itemKey, item);
 
-            // Return the registered item!
-            return registeredItem;
+            return item;
         }
 
         public static void init(){

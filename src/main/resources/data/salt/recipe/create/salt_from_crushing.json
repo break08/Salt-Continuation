@@ -9,6 +9,7 @@
   ],
   "type": "create:crushing",
   "ingredient": "salt:raw_rock_salt",
+  "processing_time": 200,
   "results": [
     {
       "id": "salt:salt"

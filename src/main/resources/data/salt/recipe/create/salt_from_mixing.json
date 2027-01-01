@@ -2,23 +2,20 @@
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
-      "values": [
-        "create"
-      ]
+      "values": ["create"]
     }
   ],
   "type": "create:mixing",
   "heat_requirement": "heated",
-  "ingredients": [
+  "fluid_ingredients": [
     {
       "type": "fluid_stack",
-      "amount": 200,
+      "amount": 81000,
       "fluid": "minecraft:water"
     }
   ],
   "results": [
     {
-      "chance": 0.2,
       "id": "salt:salt"
     }
   ]
