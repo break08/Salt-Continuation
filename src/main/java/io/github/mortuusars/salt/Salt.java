@@ -292,6 +292,9 @@ public class Salt
                 new ResourceLocation("forge", "salts"));
         public static final TagKey<Item> FORGE_TORCHES = net.minecraft.tags.ItemTags.create(
                 new ResourceLocation("forge:torches"));
+
+        public static final TagKey<Item> DISSOLVABLE_SALT_ITEMS = net.minecraft.tags.ItemTags.create(
+                new ResourceLocation("salt", "can_be_dissolved"));
     }
 
     public static class BlockTags {

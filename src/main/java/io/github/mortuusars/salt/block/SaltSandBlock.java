@@ -44,6 +44,7 @@ public class SaltSandBlock extends SandBlock implements ISaltBlock {
 
     @Override
     public void tick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+        super.tick(state, level, pos, random);
         BlockPos clusterPos = pos.above();
         if (ISaltBlock.canGrowCluster(clusterPos, level)) {
             Fluid drippingFluid = ISaltBlock.getFluidDrippingOn(level, clusterPos);
