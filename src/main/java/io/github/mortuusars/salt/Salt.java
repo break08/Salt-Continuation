@@ -84,7 +84,26 @@ public class Salt implements ModInitializer
         BiomeModifications.addFeature(
                 BiomeSelectors.foundInOverworld(),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
-                PlacedFeatures.MINERAL_ROCK_SALT_PLACED_KEY);
+                PlacedFeatures.MINERAL_ROCK_SALT_PLACED_KEY
+        );
+
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                ResourceKey.create(
+                        Registries.PLACED_FEATURE,
+                        Identifier.fromNamespaceAndPath("salt", "salt_ore")
+                )
+        );
+
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                ResourceKey.create(
+                        Registries.PLACED_FEATURE,
+                        Identifier.fromNamespaceAndPath("salt", "deepslate_salt_ore")
+                )
+        );
     }
 
 
