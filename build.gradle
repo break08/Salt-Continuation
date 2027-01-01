@@ -77,7 +77,7 @@ dependencies {
     implementation "com.electronwill.night-config:toml:3.8.0"
 
     // Create
-    modImplementation "curse.maven:create-fly-1346281:7658527"
+    modCompileOnly "curse.maven:create-fly-1346281:7658527"
 
     // Farmer's Delight
     modCompileOnly "curse.maven:farmers-delight-refabricated-993166:8678748"
