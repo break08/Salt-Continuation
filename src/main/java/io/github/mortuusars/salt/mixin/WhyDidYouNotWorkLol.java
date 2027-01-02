@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Item.class)
 public class WhyDidYouNotWorkLol {
     @Inject(method = "finishUsingItem", at = @At(value = "RETURN"), cancellable = true)
-    public void eat(ItemStack itemStack, Level level, LivingEntity livingEntity, CallbackInfoReturnable<ItemStack> cir){
-        if (livingEntity instanceof Player player) {
+    public void eat(ItemStack itemStack, Level level, LivingEntity entity, CallbackInfoReturnable<ItemStack> cir){
+        if (entity instanceof Player player) {
             ItemStack pStack = player.getUseItem();
             FoodProperties foodProperties = pStack.get(DataComponents.FOOD);
             if (!Salting.isSalted(pStack) || foodProperties == null)

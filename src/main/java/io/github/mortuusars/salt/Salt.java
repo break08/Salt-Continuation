@@ -18,7 +18,8 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
@@ -273,9 +274,13 @@ public class Salt implements ModInitializer
     }
 
     public static class Advancements {
-        public static final SaltEvaporationTrigger SALT_EVAPORATED = CriteriaTriggers.register("salt:salt_evaporated", new SaltEvaporationTrigger());
-        public static final SaltedFoodConsumedTrigger SALTED_FOOD_CONSUMED = CriteriaTriggers.register("salt:salted_food_consumed", new SaltedFoodConsumedTrigger());
-        public static final HarvestSaltCrystalTrigger HARVEST_SALT_CRYSTAL = CriteriaTriggers.register("salt:harvest_salt_crystal", new HarvestSaltCrystalTrigger());
+        public static final SaltEvaporationTrigger SALT_EVAPORATED = register("salt:salt_evaporated", new SaltEvaporationTrigger());
+        public static final SaltedFoodConsumedTrigger SALTED_FOOD_CONSUMED = register("salt:salted_food_consumed", new SaltedFoodConsumedTrigger());
+        public static final HarvestSaltCrystalTrigger HARVEST_SALT_CRYSTAL = register("salt:harvest_salt_crystal", new HarvestSaltCrystalTrigger());
+
+        private static <T extends CriterionTrigger<?>> T register(final String name, final T criterion) {
+            return (T)(Registry.register(BuiltInRegistries.TRIGGER_TYPES, name, criterion));
+        }
 
         public static void init(){
 
