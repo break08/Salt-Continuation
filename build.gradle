@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -52,35 +52,31 @@ repositories {
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-
-    // AppleSkin: API at compile time, full mod at dev runtime
-    modCompileOnly ("squeek.appleskin:appleskin-fabric:${appleskin_version}"){
-        transitive = false
-    }
-
-    modLocalRuntime ("squeek.appleskin:appleskin-fabric:${appleskin_version}"){
-        exclude module: 'modmenu'
-    }
-
-    modImplementation "maven.modrinth:ohNO6lps:uXrWPsCu"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 
-    // Prevent fck game from crashing
-    implementation "com.electronwill.night-config:core:3.8.0"
-    implementation "com.electronwill.night-config:toml:3.8.0"
+    	// AppleSkin: API at compile time, full mod at dev runtime
+    	compileOnly ("squeek.appleskin:appleskin-fabric:${appleskin_version}"){
+        	transitive = false
+    	}
 
-    // Create
-    modCompileOnly "curse.maven:create-fly-1346281:7658527"
+    	localRuntime ("squeek.appleskin:appleskin-fabric:${appleskin_version}"){
+        	exclude module: 'modmenu'
+    	}
 
-    // Farmer's Delight
-    modCompileOnly "curse.maven:farmers-delight-refabricated-993166:8678748"
+    	implementation "maven.modrinth:ohNO6lps:jUe0ucoE"
+
+
+    	// Prevent fck game from crashing
+    	implementation "com.electronwill.night-config:core:3.8.0"
+    	implementation "com.electronwill.night-config:toml:3.8.0"
+
+    	// Create
+    	implementation "curse.maven:create-fly-1346281:8250336"
 }
 
 processResources {
@@ -93,7 +89,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = 25
 }
 
 java {
@@ -102,8 +98,8 @@ java {
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
@@ -130,8 +126,4 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
-}
-
-loom {
-    accessWidenerPath = file("src/main/resources/salt.classtweaker")
 }

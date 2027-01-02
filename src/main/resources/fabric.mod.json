@@ -32,8 +32,8 @@
 	"accesswidener": "salt.classtweaker",
 	"depends": {
 		"fabricloader": ">=0.19",
-		"minecraft": ">=1.21.1",
-		"java": ">=21",
+		"minecraft": ">=26.1.2",
+		"java": ">=25",
 		"fabric-api": "*"
 	}
 }
