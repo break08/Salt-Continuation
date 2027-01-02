@@ -13,7 +13,6 @@ public class ClientEvents {
 
     public static void onClientSetup() {
         onItemTooltipEvent();
-        VillagerEvents.onVillagerTrades();
     }
 
     public static void onItemTooltipEvent() {

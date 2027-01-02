@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 
-@SuppressWarnings({"deprecation", "unused"})
+@SuppressWarnings({"unused"})
 public class SaltSandBlock extends ColoredFallingBlock implements ISaltBlock {
     private final BlockState dissolvedState;
 

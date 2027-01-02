@@ -16,7 +16,7 @@ import io.github.mortuusars.salt.world.feature.configurations.MineralDepositConf
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
@@ -61,6 +61,9 @@ public class Salt implements ModInitializer
     public static final String ID = "salt";
 
     public static final SimpleParticleType EATING_PARTICLE = FabricParticleTypes.simple();
+
+    public static final CauldronInteraction.Dispatcher SALT_INTERACTIONS =
+            new CauldronInteraction.Dispatcher();
 
     @Override
     public void onInitialize() {
@@ -171,7 +174,7 @@ public class Salt implements ModInitializer
                 true);
 
         public static final SaltCauldronBlock SALT_CAULDRON = register("salt_cauldron",
-                p -> new SaltCauldronBlock(Biome.Precipitation.RAIN, CauldronInteraction.EMPTY, p),
+                p -> new SaltCauldronBlock(Biome.Precipitation.RAIN, SALT_INTERACTIONS, p),
                 BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.CAULDRON),
                 true);
 
@@ -212,14 +215,14 @@ public class Salt implements ModInitializer
         }
 
         public static void init(){
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register((event) -> {
+            CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register((event) -> {
                 event.accept(SALT_BLOCK.asItem());
                 event.accept(ROCK_SALT_ORE.asItem());
                 event.accept(DEEPSLATE_ROCK_SALT_ORE.asItem());
                 event.accept(RAW_ROCK_SALT_BLOCK.asItem());
             });
 
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register((event) -> {
+            CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register((event) -> {
                 event.accept(SMALL_SALT_BUD.asItem());
                 event.accept(MEDIUM_SALT_BUD.asItem());
                 event.accept(LARGE_SALT_BUD.asItem());
@@ -249,7 +252,7 @@ public class Salt implements ModInitializer
         }
 
         public static void init(){
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((event) -> {
+            CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register((event) -> {
                 event.accept(SALT);
                 event.accept(RAW_ROCK_SALT);
             });
@@ -403,19 +406,10 @@ public class Salt implements ModInitializer
     }
 
     public static class RecipeSerializers {
-        /*
-        The NeoForge one
-        private static final RecipeSerializer<?> RECIPE_SERIALIZERS =
-                DeferredRegister.create(Registries.RECIPE_SERIALIZER, Salt.ID);
-
-        public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SaltingRecipe>> SALTING = RECIPE_SERIALIZERS.register("salting",
-                SaltingRecipe.Serializer::new);
-
-         */
         public static final RecipeSerializer<SaltingRecipe> SALTING = Registry.register(
                 BuiltInRegistries.RECIPE_SERIALIZER,
                 Identifier.fromNamespaceAndPath("salt", "salting"),
-                new SaltingRecipe.Serializer()
+                new RecipeSerializer<>(SaltingRecipe.Serializer.CODEC, SaltingRecipe.Serializer.STREAM_CODEC)
         );
 
         public static void init() {}

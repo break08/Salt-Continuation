@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.mortuusars.salt.Salt;
 import io.github.mortuusars.salt.Salting;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -23,7 +22,7 @@ public class SaltingRecipe extends CustomRecipe {
     private final List<Ingredient> ingredients;
 
     public SaltingRecipe(String group, List<Ingredient> ingredients) {
-        super(CraftingBookCategory.MISC);
+        super();
         this.group = group;
         this.ingredients = ingredients;
     }
@@ -59,9 +58,9 @@ public class SaltingRecipe extends CustomRecipe {
     }
 
     @Override
-    public @NotNull ItemStack assemble(CraftingInput craftingContainer, @NotNull HolderLookup.Provider registryAccess) {
-        for (int index = 0; index < craftingContainer.size(); index++) {
-            ItemStack itemStack = craftingContainer.getItem(index);
+    public @NonNull ItemStack assemble(@NonNull CraftingInput input) {
+        for (int index = 0; index < input.size(); index++) {
+            ItemStack itemStack = input.getItem(index);
 
             if (itemStack.is(Salt.ItemTags.CAN_BE_SALTED)) {
                 ItemStack resultStack = itemStack.copy();
@@ -89,8 +88,12 @@ public class SaltingRecipe extends CustomRecipe {
         return this.placementInfo;
     }
 
-    public static class Serializer implements RecipeSerializer<SaltingRecipe> {
+    @Override
+    public @NonNull CraftingBookCategory category(){
+        return CraftingBookCategory.MISC;
+    }
 
+    public static class Serializer {
         public static final MapCodec<SaltingRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 Codec.STRING.optionalFieldOf("group", "").forGetter(r -> r.group),
                 Ingredient.CODEC.listOf(1, 9).fieldOf("ingredients").forGetter(r -> r.ingredients)
@@ -101,14 +104,5 @@ public class SaltingRecipe extends CustomRecipe {
                 Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.ingredients,
                 SaltingRecipe::new);
 
-        @Override
-        public @NotNull MapCodec<SaltingRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public @NotNull StreamCodec<RegistryFriendlyByteBuf, SaltingRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
     }
 }

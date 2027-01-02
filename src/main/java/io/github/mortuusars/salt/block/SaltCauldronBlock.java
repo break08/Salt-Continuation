@@ -49,7 +49,7 @@ import java.util.List;
 public class SaltCauldronBlock extends LayeredCauldronBlock {
     private final Biome.Precipitation fillPredicate;
 
-    public SaltCauldronBlock(Biome.Precipitation precipitationType, CauldronInteraction.InteractionMap interactions, BlockBehaviour.Properties properties) {
+    public SaltCauldronBlock(Biome.Precipitation precipitationType, CauldronInteraction.Dispatcher interactions, BlockBehaviour.Properties properties) {
         super(precipitationType, interactions, properties);
         this.fillPredicate = precipitationType;
     }
@@ -99,9 +99,9 @@ public class SaltCauldronBlock extends LayeredCauldronBlock {
         List<ItemStack> randomItems = lootTable.getRandomItems(lootParams);
 
         for (ItemStack itemStack : randomItems) {
-            float x = pos.getX() + 0.4f + level.random.nextFloat() * 0.2f;
-            float y = pos.getY() + 0.7f + level.random.nextFloat() * 0.2f;
-            float z = pos.getZ() + 0.4f + level.random.nextFloat() * 0.2f;
+            float x = pos.getX() + 0.4f + level.getRandom().nextFloat() * 0.2f;
+            float y = pos.getY() + 0.7f + level.getRandom().nextFloat() * 0.2f;
+            float z = pos.getZ() + 0.4f + level.getRandom().nextFloat() * 0.2f;
             ItemEntity itementity = new ItemEntity(level, x, y, z, itemStack);
             itementity.setPickUpDelay(5);
             level.addFreshEntity(itementity);

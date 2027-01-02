@@ -27,7 +27,7 @@ public class Dissolving {
         if (Configuration.DISSOLVING_ENABLED.get()
                 && Configuration.DISSOLVING_IN_RAIN.get()
                 && level.isRainingAt(pos.above())
-                && level.random.nextDouble() < Configuration.DISSOLVING_IN_RAIN_CHANCE.get()) {
+                && level.getRandom().nextDouble() < Configuration.DISSOLVING_IN_RAIN_CHANCE.get()) {
             dissolve(dissolvedState, level, pos, Fluids.EMPTY, false);
             return true;
         }
@@ -40,7 +40,7 @@ public class Dissolving {
      */
     public static boolean maybeDissolve(BlockState dissolvedState, BlockPos dissolvedPos, BlockState adjacentState, BlockPos adjacentPos, ServerLevel level) {
         if (Configuration.DISSOLVING_ENABLED.get()
-                && adjacentState.is(Salt.BlockTags.SALT_DISSOLVABLES) && level.random.nextDouble() < Configuration.DISSOLVING_CHANCE.get()) {
+                && adjacentState.is(Salt.BlockTags.SALT_DISSOLVABLES) && level.getRandom().nextDouble() < Configuration.DISSOLVING_CHANCE.get()) {
             FluidState fluidState = adjacentState.getFluidState();
             if (dissolvedPos.getY() > adjacentPos.getY())
                 fluidState = Fluids.EMPTY.defaultFluidState();

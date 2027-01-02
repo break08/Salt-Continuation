@@ -33,7 +33,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
-@SuppressWarnings("deprecation")
 public class SaltClusterBlock extends Block implements ISaltBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
@@ -56,7 +55,7 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     }
 
     @Override
-    public @NotNull BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public @NotNull BlockState playerWillDestroy(@NonNull Level level, @NonNull BlockPos pos, @NonNull BlockState state, @NonNull Player player) {
         if (player instanceof ServerPlayer serverPlayer && level instanceof ServerLevel serverLevel
                 && !player.isCreative()
                 && Configuration.SALT_CLUSTER_GROWING_ENABLED.get()
@@ -79,8 +78,8 @@ public class SaltClusterBlock extends Block implements ISaltBlock {
     }
 
     @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level,
-                                               BlockPos pos, boolean movedByPiston) {
+    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, ServerLevel level,
+                                               @NonNull BlockPos pos, boolean movedByPiston) {
         level.playSound(null, pos, Salt.Sounds.SALT_DISSOLVE, SoundSource.BLOCKS, 0.8f,
                 level.getRandom().nextFloat() * 0.2f + 0.9f);
 

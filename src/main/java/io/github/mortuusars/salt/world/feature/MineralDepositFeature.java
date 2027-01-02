@@ -182,7 +182,7 @@ public class MineralDepositFeature extends Feature<MineralDepositConfiguration> 
 
         for (MineralDepositConfiguration.DepositBlockStateInfo mainStateInfo : configuration.mainStateInfos()) {
             if (mainStateInfo.ruleTest.test(oldBlockstate, random)) {
-                BlockState newBlockState = mainStateInfo.blockStateProvider.getState(random, mutableBlockPos);
+                BlockState newBlockState = mainStateInfo.blockStateProvider.getState(level, random, mutableBlockPos);
                 // Place ore:
                 levelchunksection.setBlockState(relativeX, relativeY, relativeZ, newBlockState, false);
                 mainBlockPlaced = true;
@@ -208,7 +208,7 @@ public class MineralDepositFeature extends Feature<MineralDepositConfiguration> 
                 int cY = relativeY + randomDirection.getStepY();
                 int cZ = relativeZ + randomDirection.getStepZ();
 
-                BlockState state = configuration.clusterStateInfo().blockStateProvider.getState(random, mutableBlockPos);
+                BlockState state = configuration.clusterStateInfo().blockStateProvider.getState(level, random, mutableBlockPos);
                 if (state.hasProperty(BlockStateProperties.FACING))
                     state = state.setValue(BlockStateProperties.FACING, randomDirection);
 

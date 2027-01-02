@@ -1,4 +1,4 @@
-classTweaker v2 named
+classTweaker v2 official
 accessible method net/minecraft/tags/BlockTags create (Ljava/lang/String;)Lnet/minecraft/tags/TagKey;
 accessible field net/minecraft/world/level/block/state/BlockBehaviour isRandomlyTicking Z
 mutable field net/minecraft/world/level/block/state/BlockBehaviour isRandomlyTicking Z

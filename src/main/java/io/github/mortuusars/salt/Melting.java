@@ -75,7 +75,7 @@ public class Melting {
     public static boolean tryMeltFromBlock(BlockPos pos, ServerLevel level) {
         if (Configuration.MELTING_BY_BLOCK_ENABLED.get()
                 && level.getBlockState(pos).is(Salt.BlockTags.MELTABLES)
-                && level.random.nextDouble() < Configuration.MELTING_BLOCK_CHANCE.get()) {
+                && level.getRandom().nextDouble() < Configuration.MELTING_BLOCK_CHANCE.get()) {
             meltBlock(pos, level);
             return true;
         }

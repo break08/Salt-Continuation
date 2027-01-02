@@ -79,7 +79,7 @@ public interface ISaltBlock {
     static void maybeGrowCluster(BlockState baseState, BlockPos basePos, ServerLevel level) {
         if (baseState.is(Salt.BlockTags.SALT_CLUSTER_GROWABLES)
                 && Configuration.SALT_CLUSTER_GROWING_ENABLED.get()
-                && level.random.nextFloat() < Configuration.SALT_CLUSTER_GROWING_CHANCE.get()) {
+                && level.getRandom().nextFloat() < Configuration.SALT_CLUSTER_GROWING_CHANCE.get()) {
             BlockPos clusterPos = basePos.above();
             if (canGrowCluster(clusterPos, level)) {
                 Fluid drippingFluid = getFluidDrippingOn(level, clusterPos);
@@ -121,16 +121,16 @@ public interface ISaltBlock {
         level.setBlockAndUpdate(clusterPos, clusterState.setValue(SaltClusterBlock.FACING, Direction.UP));
 
         level.playSound(null, clusterPos, Salt.Sounds.SALT_CLUSTER_FALL,
-                SoundSource.BLOCKS, 0.3f, level.random.nextFloat() * 0.3f + 0.75f);
+                SoundSource.BLOCKS, 0.3f, level.getRandom().nextFloat() * 0.3f + 0.75f);
 
         BlockState placedClusterState = level.getBlockState(clusterPos);
         BlockParticleOption particleType = new BlockParticleOption(ParticleTypes.BLOCK, placedClusterState);
         VoxelShape shape = placedClusterState.getShape(level, clusterPos);
         for (int i = 0; i < 8; i++) {
             level.sendParticles(particleType,
-                    clusterPos.getX() + level.random.triangle(shape.min(Direction.Axis.X), shape.max(Direction.Axis.X)),
-                    clusterPos.getY() + level.random.triangle(shape.min(Direction.Axis.Y), shape.max(Direction.Axis.Y)),
-                    clusterPos.getZ() + level.random.triangle(shape.min(Direction.Axis.Z), shape.max(Direction.Axis.Z)),
+                    clusterPos.getX() + level.getRandom().triangle(shape.min(Direction.Axis.X), shape.max(Direction.Axis.X)),
+                    clusterPos.getY() + level.getRandom().triangle(shape.min(Direction.Axis.Y), shape.max(Direction.Axis.Y)),
+                    clusterPos.getZ() + level.getRandom().triangle(shape.min(Direction.Axis.Z), shape.max(Direction.Axis.Z)),
                     1, 0f, 0f, 0f, 0f);
         }
     }
