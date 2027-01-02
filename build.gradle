@@ -68,7 +68,7 @@ dependencies {
         	exclude module: 'modmenu'
     	}
 
-    	implementation "maven.modrinth:ohNO6lps:jUe0ucoE"
+    	implementation "maven.modrinth:ohNO6lps:rSd3GiG8"
 
 
     	// Prevent fck game from crashing
@@ -76,7 +76,7 @@ dependencies {
     	implementation "com.electronwill.night-config:toml:3.8.0"
 
     	// Create
-    	implementation "curse.maven:create-fly-1346281:8250336"
+    	implementation "curse.maven:create-fly-1346281:8245554"
 }
 
 processResources {
