@@ -76,7 +76,7 @@ dependencies {
     	implementation "com.electronwill.night-config:toml:3.8.0"
 
     	// Create
-    	compileOnly "curse.maven:create-fly-1346281:8250336"
+    	implementation "curse.maven:create-fly-1346281:8250336"
 }
 
 processResources {
