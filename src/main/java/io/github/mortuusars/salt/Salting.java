@@ -40,7 +40,11 @@ public class Salting {
     public static ItemStack unSalted(ItemStack itemStack) {
         CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         tag.remove(SALTED_KEY);
-        itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        if (tag.isEmpty()) {
+            itemStack.remove(DataComponents.CUSTOM_DATA);
+        } else {
+            itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        }
         return itemStack;
     }
 
